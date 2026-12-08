@@ -4,480 +4,730 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>THE LAST ROOM</title>
+<meta name="theme-color" content="#10151d">
+<title>FOOTBALL TYCOON 1.0</title>
 <style>
 *{box-sizing:border-box}
-:root{--red:#bd1425;--dark:#080809}
-body{margin:0;background:#050506;color:#eee;font-family:Tahoma,Arial;overflow:hidden}
-button{font-family:inherit;cursor:pointer}
-#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse,#31080d,#050506 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
-.intro-content{max-width:500px}
-.logo{font-size:clamp(35px,8vw,65px);font-weight:900;color:#c51b2c;letter-spacing:5px;text-shadow:0 0 30px #a00000}
-.intro-content p{color:#aaa;line-height:2;font-size:13px}
-.redbtn{background:#a10e20;color:white;border:1px solid #e33;border-radius:5px;padding:14px 28px;font-size:15px;box-shadow:0 0 25px #a0000040}
-#game{display:none;height:100dvh;flex-direction:column;background:#080808}
-.topbar{height:52px;display:flex;justify-content:space-between;align-items:center;padding:5px 12px;background:#0b0b0d;border-bottom:1px solid #481018;z-index:5}
-.topbar button{background:#15090b;border:1px solid #6f1823;color:#e22;padding:8px 11px;border-radius:5px;font-size:12px}
-.brand{font-size:15px;color:#ce2638;letter-spacing:2px;font-weight:bold}
-#scene{position:relative;flex:1;min-height:0;overflow:hidden;background:#111}
-#background{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.72) contrast(1.12) saturate(.82);transition:background-image .6s}
-#redfilter{position:absolute;inset:0;background:linear-gradient(110deg,#0006,#50000a18,#0006);pointer-events:none;mix-blend-mode:multiply}
-#vignette{position:absolute;inset:0;box-shadow:inset 0 0 100px 35px #000;pointer-events:none}
-#grain{position:absolute;inset:0;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-#flicker{position:absolute;inset:0;background:#d10c20;opacity:0;pointer-events:none}
-#ghost{position:absolute;display:none;left:45%;top:12%;width:70px;height:65%;background:radial-gradient(ellipse,#c8c0c0aa,#7774 30%,transparent 72%);filter:blur(8px);opacity:.65;pointer-events:none}
-#hotspots{position:absolute;inset:0}
-.hot{position:absolute;border:1px solid #b91a2d80;background:#8b001b22;border-radius:6px;color:#fff;font-size:11px;padding:9px 10px;backdrop-filter:blur(2px);animation:pulse 3s infinite}
-.hot:active{background:#bb152c}
-@keyframes pulse{50%{box-shadow:0 0 12px #c00}}
-#subtitle{position:absolute;bottom:0;left:0;right:0;min-height:80px;background:linear-gradient(90deg,#090809ed,#160507ed,#090809ed);border-top:1px solid #8c1b2b;border-bottom:1px solid #55101b;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 30px;text-align:center;z-index:4}
-#subtext{font-size:14px;line-height:1.9;text-shadow:0 2px 4px #000}
-#clock{font-size:12px;color:#ee263b;margin-top:3px;direction:ltr}
-#subtitle.impact{animation:impact .3s}
-@keyframes impact{50%{transform:translateX(5px);filter:brightness(2)}}
-#roomtitle{position:absolute;top:15px;right:15px;background:#090909b9;border-right:3px solid #b91c30;padding:9px 13px;font-size:12px;z-index:3}
-#bottom{display:flex;justify-content:space-around;align-items:center;min-height:65px;background:#0c0c0e;border-top:1px solid #481018;padding:5px}
-#bottom button{background:#16090b;color:#ddd;border:1px solid #5b1520;padding:9px 12px;border-radius:5px;font-size:11px}
-#bottom button:active{background:#7c1020}
-#modal{position:fixed;inset:0;background:#000d;z-index:12;display:none;align-items:center;justify-content:center;padding:20px}
-.modalbox{background:#111;border:1px solid #761827;width:min(400px,100%);padding:20px;border-radius:8px;max-height:80vh;overflow:auto}
-.modalbox h3{color:#d6293c;margin-top:0}
-.modalbox p{font-size:13px;line-height:2;color:#ccc}
-.modalbox button{background:#380d14;color:white;border:1px solid #8a1b29;padding:10px;border-radius:4px;margin:4px}
-#inventoryItems{display:flex;gap:8px;flex-wrap:wrap}
-.item{border:1px solid #6f1825;padding:9px;color:#e7c9c9;border-radius:5px;font-size:12px}
-#shake{position:absolute;inset:0;pointer-events:none}
-body.scare #shake{animation:shake .35s}
-@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(5px,-3px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}
-#flashlight{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 23%,#000b 65%);z-index:2;display:none}
-@media(max-height:500px){#scene{min-height:200px}#subtitle{min-height:55px}#bottom{min-height:48px}}
+:root{--bg:#10151d;--panel:#1a2330;--panel2:#222e3d;--gold:#e5b94c;--green:#32b879;--red:#e45d63;--muted:#9ba9b9;--line:#344253}
+body{margin:0;background:var(--bg);color:#f4f6f8;font-family:Tahoma,Arial,sans-serif;font-size:13px}
+button,select,input{font:inherit}
+button{border:0;border-radius:9px;padding:10px 13px;background:var(--gold);color:#171717;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.secondary{background:var(--panel2);color:#eee;border:1px solid var(--line)}
+button.danger{background:#71363d;color:white}
+button.green{background:var(--green);color:#071b12}
+input,select{background:#111923;color:white;border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
+header{position:sticky;top:0;z-index:5;background:#141d28;border-bottom:1px solid var(--line);padding:12px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:17px}
+.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
+.clubname{font-size:12px;text-align:left}
+.clubname b{display:block;color:white;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.stat{background:var(--panel);padding:8px;border-radius:9px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:10px}
+.stat b{display:block;margin-top:4px;color:var(--gold);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#141d28;position:sticky;top:91px;z-index:4}
+nav button{white-space:nowrap;background:var(--panel2);color:#ccd4df;font-size:11px;padding:9px 12px}
+nav button.active{background:var(--gold);color:#171717}
+main{padding:12px;max-width:900px;margin:auto;padding-bottom:45px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
+h3{font-size:13px;margin:0 0 9px}
+.muted{color:var(--muted)}
+.small{font-size:10px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tile{background:var(--panel2);padding:11px;border-radius:10px}
+.tile b{display:block;font-size:16px;margin-top:5px}
+.tag{display:inline-block;padding:4px 7px;border-radius:6px;background:#344254;font-size:10px}
+.good{color:#69d7a1}.bad{color:#ff8585}.gold{color:var(--gold)}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{padding:9px 5px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:normal}
+tr.me{background:#34432f}
+tr.me td{color:#fff;font-weight:bold}
+.list{display:flex;flex-direction:column;gap:7px}
+.item{background:var(--panel2);padding:10px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item .info{min-width:0;flex:1}
+.item b{display:block;margin-bottom:4px}
+.item button{font-size:10px;padding:8px}
+.pill{display:inline-block;border-radius:20px;background:#303e4e;padding:4px 8px;font-size:10px}
+.pitch{width:100%;display:block;border-radius:10px;background:#17663f;border:2px solid #6ab17d}
+.matchscore{text-align:center;padding:12px;background:#101923;border-radius:10px;margin-bottom:10px}
+.score{font-size:30px;font-weight:900;letter-spacing:4px;color:white}
+.teamnames{display:flex;justify-content:space-around;align-items:center;gap:6px;font-weight:bold}
+.matchcontrols{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.matchcontrols button{flex:1;min-width:95px}
+.events{height:150px;overflow:auto;background:#101923;border-radius:9px;padding:9px;line-height:1.9;font-size:11px}
+.event{border-bottom:1px solid #273442;padding:3px 0}
+.event.goal{color:#f6d16c;font-weight:bold}
+.event.warn{color:#ff9999}
+.playerdot{font-size:10px}
+.bar{height:7px;background:#101923;border-radius:8px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--green)}
+.fieldgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.fieldslot{background:#263747;padding:9px 5px;border-radius:8px;text-align:center;font-size:10px}
+.fieldslot b{display:block;color:var(--gold);font-size:12px;margin-bottom:4px}
+select{width:100%}
+.notice{padding:10px;border-radius:8px;background:#24374a;color:#cfe2f5;line-height:1.8}
+.footer{text-align:center;color:#718096;font-size:10px;padding:20px}
+@media(min-width:650px){.grid2.wide{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(6,1fr)}nav{top:91px}}
 </style>
 </head>
 <body>
-
-<div id="intro">
- <div class="intro-content">
-  <div class="logo">THE LAST ROOM</div>
-  <div style="color:#8f1725;letter-spacing:5px;margin:15px">CHAPTER 01</div>
-  <p>پرونده شماره 017</p>
-  <p>تو در بیمارستانی متروکه بیدار شده‌ای.<br>هیچ‌کس نمی‌داند اینجا چه اتفاقی افتاده است.<br>اما یک نفر هنوز اینجاست...</p>
-  <p style="color:#c12b3c">03:17 AM</p>
-  <button class="redbtn" onclick="startGame()">شروع بازی</button>
-  <p style="font-size:10px">برای تجربه کامل، صدای گوشی را روشن کن.</p>
+<header>
+ <div class="top">
+  <div class="logo">FOOTBALL TYCOON<small>MANAGER EDITION · 1.0</small></div>
+  <div class="clubname"><span class="muted">مدیرعامل و سرمربی</span><b>🔴 پرسپولیس</b></div>
  </div>
-</div>
-
-<div id="game">
- <div class="topbar">
-  <button onclick="openModal('settings')">⚙ تنظیمات</button>
-  <div class="brand">THE LAST ROOM</div>
-  <div>
-   <button onclick="openModal('inventory')">🎒 کیف</button>
-   <button onclick="openModal('map')">⌖ نقشه</button>
-  </div>
- </div>
- <div id="scene">
-  <div id="background"></div>
-  <div id="redfilter"></div>
-  <div id="vignette"></div>
-  <div id="grain"></div>
-  <div id="flicker"></div>
-  <div id="ghost"></div>
-  <div id="roomtitle"></div>
-  <div id="hotspots"></div>
-  <div id="flashlight"></div>
-  <div id="shake"></div>
-  <div id="subtitle">
-   <div id="subtext">...</div>
-   <div id="clock">03:17 AM</div>
-  </div>
- </div>
- <div id="bottom">
-  <button onclick="move(-1)">◀ قبلی</button>
-  <button onclick="toggleLight()">🔦 چراغ‌قوه</button>
-  <button onclick="playRandomScare()">☠ بررسی</button>
-  <button onclick="move(1)">بعدی ▶</button>
- </div>
-</div>
-
-<div id="modal" onclick="if(event.target.id==='modal')closeModal()">
- <div class="modalbox" id="modalbox"></div>
-</div>
-
+ <div class="stats" id="topStats"></div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div class="footer">FOOTBALL TYCOON · نسخه آزمایشی ۱.۰ · ذخیره خودکار روی دستگاه</div>
 <script>
-function roomArt(type){
- const base = `
- <defs>
-  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#343136"/><stop offset="1" stop-color="#111014"/></linearGradient>
-  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#292329"/><stop offset="1" stop-color="#080709"/></linearGradient>
-  <linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#09090b"/><stop offset=".5" stop-color="#292328"/><stop offset="1" stop-color="#09090b"/></linearGradient>
-  <radialGradient id="glow"><stop stop-color="#c5b8ad" stop-opacity=".3"/><stop offset="1" stop-color="#c5b8ad" stop-opacity="0"/></radialGradient>
-  <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
-  <filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter>
-  <pattern id="tiles" width="100" height="70" patternUnits="userSpaceOnUse"><path d="M0 0H100V70H0Z" fill="none" stroke="#5a5055" stroke-opacity=".22" stroke-width="2"/></pattern>
- </defs>
- <rect width="1000" height="650" fill="#080709"/>
- <rect width="1000" height="455" fill="url(#wall)"/>
- <rect y="455" width="1000" height="195" fill="url(#floor)"/>
- <path d="M0 455L350 365H650L1000 455" fill="none" stroke="#5a5055" stroke-width="5" opacity=".6"/>
- <path d="M0 510H1000M0 580H1000M250 455L130 650M750 455L870 650" stroke="#51474d" stroke-width="2" opacity=".38"/>
- <rect width="1000" height="650" fill="url(#tiles)" opacity=".18"/>
- <ellipse cx="500" cy="170" rx="390" ry="260" fill="url(#glow)"/>
- <path d="M0 0H1000V650H0Z" fill="none" stroke="#000" stroke-width="48" opacity=".5"/>
- `;
- const scenes={
- patient:`
- <rect x="70" y="95" width="230" height="190" fill="#111317" stroke="#777078" stroke-width="9"/>
- <path d="M185 100V280M75 190H295" stroke="#49474b" stroke-width="5"/>
- <rect x="690" y="95" width="205" height="360" fill="url(#door)" stroke="#62575b" stroke-width="9"/>
- <circle cx="860" cy="280" r="7" fill="#b9a7a0"/>
- <rect x="125" y="385" width="475" height="76" rx="9" fill="#17181c" stroke="#777078" stroke-width="8"/>
- <rect x="155" y="337" width="410" height="72" rx="17" fill="#817a7c"/>
- <rect x="175" y="328" width="125" height="50" rx="13" fill="#b2a8a6"/>
- <path d="M150 460V555M570 460V555" stroke="#777078" stroke-width="15"/>
- <rect x="55" y="305" width="125" height="92" fill="#282328" stroke="#766a70" stroke-width="7"/>
- <path d="M80 305V275H155V305" fill="none" stroke="#8a7e81" stroke-width="5"/>
- <circle cx="840" cy="65" r="37" fill="#171419" stroke="#9b9091" stroke-width="6"/>
- <path d="M840 65V40M840 65L861 78" stroke="#e0d1ca" stroke-width="4"/>
- <rect x="430" y="18" width="140" height="12" rx="6" fill="#c6b7a9" opacity=".7"/>
- <ellipse cx="500" cy="40" rx="170" ry="32" fill="#d0bca8" opacity=".17" filter="url(#soft)"/>
- <path d="M30 520l80-20 35 25-70 25z" fill="#4a1018" opacity=".45"/>
- `,
- corridor:`
- <path d="M0 0H1000V455L650 355H350L0 455Z" fill="#242126"/>
- <path d="M350 0H650V355H350Z" fill="#111014"/>
- <path d="M0 0L350 355M1000 0L650 355" stroke="#5b5157" stroke-width="11"/>
- <path d="M0 455L350 355H650L1000 455" fill="#171419"/>
- <g fill="#09090c" stroke="#70656a" stroke-width="8">
-  <rect x="45" y="95" width="190" height="300"/><rect x="765" y="95" width="190" height="300"/><rect x="390" y="75" width="220" height="280"/>
- </g>
- <g stroke="#443c40" stroke-width="5"><path d="M65 130V360M215 130V360M785 130V360M935 130V360M410 110V330M590 110V330"/></g>
- <g fill="#b9a7a0"><rect x="115" y="30" width="90" height="12" rx="5"/><rect x="450" y="20" width="100" height="12" rx="5"/><rect x="795" y="30" width="90" height="12" rx="5"/></g>
- <g fill="#9d1727" opacity=".65" filter="url(#soft)"><ellipse cx="160" cy="55" rx="90" ry="25"/><ellipse cx="500" cy="50" rx="100" ry="30"/><ellipse cx="840" cy="55" rx="90" ry="25"/></g>
- <g transform="translate(125 390)" stroke="#777" stroke-width="8" fill="none"><circle cx="35" cy="100" r="29"/><circle cx="120" cy="100" r="29"/><path d="M35 100L50 35H112L120 100M50 35L20 5H0M112 35L145 10M50 35L80 70H120"/></g>
- <rect x="420" y="420" width="160" height="24" fill="#100f12"/>
- `,
- beds:`
- <rect x="55" y="90" width="890" height="300" fill="#17171b" stroke="#6b6267" stroke-width="8"/>
- <g fill="#090a0d" stroke="#777078" stroke-width="7">
-  <rect x="90" y="125" width="250" height="205"/><rect x="375" y="125" width="250" height="205"/><rect x="660" y="125" width="250" height="205"/>
- </g>
- <g fill="#22252a"><rect x="105" y="140" width="220" height="175"/><rect x="390" y="140" width="220" height="175"/><rect x="675" y="140" width="220" height="175"/></g>
- <g fill="#9b9293" opacity=".55"><path d="M115 260H315V300H115Z"/><path d="M400 260H600V300H400Z"/><path d="M685 260H885V300H685Z"/></g>
- <rect x="100" y="410" width="800" height="45" fill="#211c21" stroke="#71666a" stroke-width="6"/>
- <g fill="#a5a0a0"><rect x="180" y="25" width="120" height="10"/><rect x="440" y="25" width="120" height="10"/><rect x="700" y="25" width="120" height="10"/></g>
- <g fill="#8f101e" opacity=".7" filter="url(#soft)"><ellipse cx="210" cy="40" rx="130" ry="30"/><ellipse cx="500" cy="40" rx="130" ry="30"/><ellipse cx="790" cy="40" rx="130" ry="30"/></g>
- <rect x="440" y="470" width="120" height="95" fill="#171418" stroke="#62575d" stroke-width="6"/>
- <g fill="#a31a29"><circle cx="475" cy="500" r="8"/><circle cx="525" cy="500" r="8"/></g>
- `,
- basement:`
- <path d="M0 95H1000M0 180H1000M0 265H1000" stroke="#62575e" stroke-width="15" opacity=".7"/>
- <path d="M90 0V455M900 0V455M250 0V120H450V0M650 0V130H820V0" fill="none" stroke="#777078" stroke-width="18"/>
- <g fill="#17191d" stroke="#777078" stroke-width="8">
-  <rect x="65" y="225" width="220" height="205"/><rect x="715" y="190" width="205" height="245"/>
- </g>
- <g stroke="#a01a29" stroke-width="8" fill="none"><path d="M90 250H255V400M740 220H890V400"/></g>
- <rect x="350" y="310" width="310" height="180" rx="15" fill="#15171a" stroke="#777078" stroke-width="12"/>
- <rect x="390" y="345" width="230" height="100" fill="#090b0e" stroke="#49464a" stroke-width="6"/>
- <circle cx="440" cy="395" r="24" fill="#8c1724"/><circle cx="550" cy="395" r="24" fill="#292c30" stroke="#9b9292" stroke-width="6"/>
- <path d="M390 490V555M620 490V555" stroke="#777078" stroke-width="15"/>
- <rect x="760" y="465" width="155" height="85" fill="#272126" stroke="#766b70" stroke-width="7"/>
- <path d="M785 465V445H890V465" stroke="#766b70" stroke-width="7" fill="none"/>
- <g fill="#9e1524" opacity=".45" filter="url(#soft)"><ellipse cx="500" cy="300" rx="210" ry="80"/></g>
- `,
- surgery:`
- <rect x="60" y="80" width="190" height="345" fill="#111216" stroke="#777078" stroke-width="8"/>
- <g stroke="#514b50" stroke-width="5"><path d="M85 130H225M85 190H225M85 250H225M85 310H225"/></g>
- <rect x="755" y="85" width="180" height="350" fill="#171519" stroke="#777078" stroke-width="8"/>
- <g fill="#282329" stroke="#777078" stroke-width="6"><rect x="780" y="120" width="130" height="75"/><rect x="780" y="215" width="130" height="75"/><rect x="780" y="310" width="130" height="95"/></g>
- <path d="M360 110V230" stroke="#777078" stroke-width="13"/>
- <ellipse cx="500" cy="225" rx="155" ry="48" fill="#1a191e" stroke="#aaa0a0" stroke-width="9"/>
- <g fill="#c4b8b2"><circle cx="420" cy="220" r="13"/><circle cx="460" cy="200" r="13"/><circle cx="500" cy="195" r="13"/><circle cx="540" cy="200" r="13"/><circle cx="580" cy="220" r="13"/></g>
- <rect x="290" y="400" width="420" height="55" rx="10" fill="#15171b" stroke="#82777b" stroke-width="8"/>
- <rect x="330" y="355" width="340" height="80" rx="18" fill="#777176"/>
- <path d="M320 455V555M680 455V555" stroke="#777078" stroke-width="15"/>
- <rect x="435" y="15" width="130" height="13" rx="6" fill="#d4c7bc"/>
- <ellipse cx="500" cy="40" rx="190" ry="55" fill="#bca99b" opacity=".24" filter="url(#soft)"/>
- <rect x="0" y="470" width="1000" height="180" fill="#16060a" opacity=".12"/>
- `
- };
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650">${base}${scenes[type]||scenes.patient}<rect width="1000" height="650" fill="#160006" opacity=".13"/><rect width="1000" height="650" fill="none" stroke="#000" stroke-width="55" opacity=".65"/></svg>`;
- return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
-}
-const photos={
- patient:roomArt("patient"),
- corridor:roomArt("corridor"),
- beds:roomArt("beds"),
- basement:roomArt("basement"),
- surgery:roomArt("surgery")
-};
+"use strict";
 
-const rooms=[
- {name:"اتاق بیمار 017",img:photos.patient,sub:"چشمانت را باز می‌کنی... اینجا کجاست؟",
-  objects:[
-   ["ساعت",8,15,20,15,"clock"],
-   ["کشو",35,57,22,18,"drawer"],
-   ["تخت",5,65,35,18,"bed"],
-   ["در خروجی",78,30,17,30,"door"]
-  ]},
- {name:"راهروی بیمارستان",img:photos.corridor,sub:"صدای قدم‌ها متوقف شد...",
-  objects:[
-   ["ویلچر",12,55,20,22,"chair"],
-   ["تابلو",42,20,20,15,"sign"],
-   ["در انتهایی",75,35,19,30,"door2"]
-  ]},
- {name:"اتاق نگهبانی",img:photos.beds,sub:"روی یکی از مانیتورها... کسی ایستاده است.",
-  objects:[
-   ["مانیتور",35,20,30,25,"monitor"],
-   ["میز",10,60,35,20,"desk"],
-   ["کلیدها",72,45,17,18,"keys"]
-  ]},
- {name:"زیرزمین",img:photos.basement,sub:"ژنراتور هنوز برق دارد...",
-  objects:[
-   ["ژنراتور",40,40,30,35,"generator"],
-   ["تابلو برق",8,20,25,30,"electric"],
-   ["جعبه ابزار",70,60,20,20,"toolbox"]
-  ]},
- {name:"اتاق عمل",img:photos.surgery,sub:"اینجا... جایی که همه چیز تمام می‌شود...",
-  objects:[
-   ["تخت جراحی",30,55,38,25,"surgical"],
-   ["کمد پزشکی",72,25,20,30,"cabinet"],
-   ["پرونده 017",8,40,20,18,"file"],
-   ["در قرمز",43,18,18,25,"finaldoor"]
-  ]}
+/* ---------- داده‌های پایه ---------- */
+const TEAM_NAMES=[
+"پرسپولیس","استقلال","سپاهان","تراکتور","فولاد","ذوب‌آهن",
+"ملوان","گل‌گهر","خیبر","آلومینیوم اراک","پیکان","چادرملو",
+"فجر سپاسی","شمس‌آذر","استقلال خوزستان","نساجی","صنعت نفت","مس شهر بابک"
 ];
+const TEAM_RATINGS={
+"پرسپولیس":78,"استقلال":78,"سپاهان":77,"تراکتور":77,
+"فولاد":72,"ذوب‌آهن":68,"ملوان":69,"گل‌گهر":71,
+"خیبر":65,"آلومینیوم اراک":67,"پیکان":65,"چادرملو":66,
+"فجر سپاسی":64,"شمس‌آذر":66,"استقلال خوزستان":63,
+"نساجی":66,"صنعت نفت":64,"مس شهر بابک":62
+};
+const FIRST_NAMES=["مهدی","علی","محمد","امیر","رضا","سعید","حسین","آرمان","پارسا","یاسین","پوریا","سامان","میلاد","احسان","عرفان","امید","شهاب","اشکان","سینا","فرشاد"];
+const LAST_NAMES=["احمدی","کریمی","رضایی","محمدی","حسینی","قاسمی","جعفری","صادقی","نوری","اکبری","موسوی","حیدری","مرادی","رحمانی","عباسی","کاظمی","اسدی","یوسفی"];
+const POSITIONS=["GK","CB","CB","LB","RB","CM","CM","DM","AM","LW","RW","ST","ST","CB","CM","RW","LB","GK"];
+const POS_FA={GK:"دروازه‌بان",CB:"مدافع میانی",LB:"مدافع چپ",RB:"مدافع راست",CM:"هافبک",DM:"هافبک دفاعی",AM:"هافبک هجومی",LW:"وینگر چپ",RW:"وینگر راست",ST:"مهاجم"};
+const FORMATIONS={
+"4-3-3":[["GK",1],["LB",1],["CB",2],["RB",1],["CM",2],["DM",1],["LW",1],["ST",1],["RW",1]],
+"4-4-2":[["GK",1],["LB",1],["CB",2],["RB",1],["LM",1],["CM",2],["RM",1],["ST",2]],
+"4-2-3-1":[["GK",1],["LB",1],["CB",2],["RB",1],["DM",2],["LW",1],["AM",1],["RW",1],["ST",1]],
+"3-5-2":[["GK",1],["CB",3],["LM",1],["CM",2],["AM",1],["RM",1],["ST",2]],
+"5-3-2":[["GK",1],["LB",1],["CB",3],["RB",1],["CM",3],["ST",2]]
+};
+const $=id=>document.getElementById(id);
+const money=n=>Math.round(n).toLocaleString("fa-IR");
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const uid=()=>Math.random().toString(36).slice(2,9);
 
-let current=0,inventory=[],flags={},light=false;
-let audioCtx=null,ambient=null,muted=false,volume=.35;
-let subtitleTimer=null,scareCount=0;
-let saved=JSON.parse(localStorage.getItem("lastroomSave")||"null");
-
-function save(){
- localStorage.setItem("lastroomSave",JSON.stringify({current,inventory,flags}));
+function makePlayer(team,pos,index,rating){
+ const base=rating+rnd(-9,8);
+ return {
+  id:uid(),name:pick(FIRST_NAMES)+" "+pick(LAST_NAMES),
+  team,pos,age:rnd(19,34),overall:Math.max(45,Math.min(89,base)),
+  stamina:rnd(82,100),morale:rnd(70,96),value:Math.max(120000,Math.round((base*base*1800+rnd(0,500000))/10000)*10000),
+  wage:Math.round((base*base*65)/1000)*1000,
+  goals:0,apps:0,injury:0
+ };
 }
-function startGame(){
- document.getElementById("intro").style.display="none";
- document.getElementById("game").style.display="flex";
- initAudio();
- if(saved){current=saved.current||0;inventory=saved.inventory||[];flags=saved.flags||{}}
- showRoom();
- subtitle("صدای عجیبی از پشت در می‌آید...",3000);
- setTimeout(()=>subtitle("بهتر است از اینجا خارج شوی.",3500),3500);
+function makeSquad(team){
+ const rating=TEAM_RATINGS[team];
+ return POSITIONS.map((p,i)=>makePlayer(team,p,i,rating+(p==="ST"||p==="AM"?2:0)));
 }
-function initAudio(){
- if(audioCtx)return;
- audioCtx=new(window.AudioContext||window.webkitAudioContext)();
- if(audioCtx.state==="suspended")audioCtx.resume();
- ambient=audioCtx.createOscillator();
- let gain=audioCtx.createGain();
- ambient.type="sawtooth";
- ambient.frequency.value=38;
- gain.gain.value=muted?0:volume*.035;
- ambient.connect(gain);gain.connect(audioCtx.destination);ambient.start();
-}
-function tone(freq,duration,type="sine",vol=.15){
- if(!audioCtx||muted)return;
- let o=audioCtx.createOscillator(),g=audioCtx.createGain();
- o.type=type;o.frequency.value=freq;
- g.gain.setValueAtTime(vol*volume,audioCtx.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
- o.connect(g);g.connect(audioCtx.destination);
- o.start();o.stop(audioCtx.currentTime+duration);
-}
-function sound(kind){
- if(kind==="click"){tone(120,.12,"square",.08)}
- if(kind==="door"){tone(75,.7,"sawtooth",.2);setTimeout(()=>tone(42,.5,"triangle",.15),200)}
- if(kind==="scare"){tone(65,.8,"sawtooth",.4);setTimeout(()=>tone(900,.2,"sawtooth",.25),180)}
- if(kind==="heartbeat"){tone(48,.15,"sine",.5);setTimeout(()=>tone(42,.15,"sine",.4),250)}
- if(kind==="success"){tone(400,.2);setTimeout(()=>tone(600,.4),180)}
-}
-function subtitle(t,delay=0){
- clearTimeout(subtitleTimer);
- const box=document.getElementById("subtitle");
- const txt=document.getElementById("subtext");
- if(delay){txt.textContent="";subtitleTimer=setTimeout(()=>{txt.textContent=t},delay)}
- else txt.textContent=t;
- box.classList.remove("impact");
-}
-function showRoom(){
- const r=rooms[current];
- document.getElementById("background").style.backgroundImage=`url("${r.img}")`;
- document.getElementById("roomtitle").textContent=r.name;
- document.getElementById("hotspots").innerHTML="";
- r.objects.forEach(o=>{
-  let [name,x,y,w,h,id]=o;
-  let b=document.createElement("button");
-  b.className="hot";b.textContent="✦ "+name;
-  b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;`;
-  b.onclick=()=>inspect(id,name);
-  document.getElementById("hotspots").appendChild(b);
+function createInitialState(){
+ const teams=TEAM_NAMES.map(name=>({
+  name,rating:TEAM_RATINGS[name],squad:makeSquad(name),
+  pts:0,pl:0,w:0,d:0,l:0,gf:0,ga:0
+ }));
+ const club=teams.find(t=>t.name==="پرسپولیس");
+ club.squad.forEach((p,i)=>{
+  p.name=["پیام نیازمند","مرتضی پورعلی‌گنجی","گئورگی گولسیانی","میلاد محمدی","دانیال اسماعیلی‌فر","سروش رفیعی","مسعود ریگی","محمد خدابنده‌لو","اوستون اورونوف","علی علیپور","عیسی آل‌کثیر","فرشاد فرجی","امید عالیشاه","وحید امیری","محمدحسین کنعانی‌زادگان","یاسین سلمانی","میلاد سرلک","امیررضا رفیعی"][i];
  });
- document.getElementById("clock").textContent=["03:17 AM","03:19 AM","03:22 AM","03:27 AM","03:32 AM"][current];
- subtitle(r.sub);
- save();
+ const s={
+  version:1,season:1405,week:1,club:"پرسپولیس",cash:35000000,
+  reputation:68,stadium:25000,formation:"4-3-3",tactic:"متعادل",
+  teams,market:[],history:[],fixtures:[],played:false,
+  selectedTab:"home",lastMatch:null,match:null,seasonHistory:[],
+  academy:[],sponsorIncome:1500000
+ };
+ s.fixtures=makeFixtures(teams.map(t=>t.name));
+ s.market=makeMarket(s);
+ return s;
 }
-function move(dir){
- let next=current+dir;
- if(next<0||next>=rooms.length)return;
- if(next===1&&!flags.clock){subtitle("در قفل است. ابتدا باید سرنخی پیدا کنی.");return}
- if(next===2&&!flags.door){subtitle("هنوز اجازه ورود به این بخش را نداری.");return}
- if(next===3&&!flags.keys){subtitle("برای ورود به زیرزمین به کلید نیاز داری.");return}
- if(next===4&&!flags.power){subtitle("برق اتاق عمل قطع است. ژنراتور را فعال کن.");return}
- current=next;showRoom();sound("door");
- if(Math.random()<.65)setTimeout(randomEvent,1800);
-}
-function inspect(id,name){
- sound("click");
- switch(id){
- case"clock":
-  if(!flags.clock){flags.clock=true;subtitle("ساعت روی 03:17 متوقف شده است. این عدد را به خاطر بسپار.");addItem("یادداشت ساعت 0317")}
-  else subtitle("همان ساعت متوقف‌شده... 03:17");
-  break;
- case"drawer":
-  if(!flags.note){flags.note=true;addItem("کارت بیمار 017");subtitle("روی کارت نوشته شده: بیمار 017، انتقال به اتاق عمل.");}
-  else subtitle("کشو خالی است...");
-  break;
- case"bed":
-  subtitle("روی ملحفه آثار دست دیده می‌شود. هنوز تازه‌اند...");
-  randomEvent();
-  break;
- case"door":
-  if(flags.note){flags.door=true;subtitle("قفل باز شد... صدای ناله‌ای از راهرو می‌آید.");sound("door")}
-  else subtitle("قفل رمزدار است. یک عدد چهاررقمی می‌خواهد.");
-  break;
- case"chair":
-  if(!flags.keys){flags.keys=true;addItem("کلید نگهبانی");subtitle("زیر ویلچر یک دسته کلید پیدا کردی.");}
-  else subtitle("ویلچر آرام حرکت می‌کند...");
-  break;
- case"sign":
-  subtitle("روی تابلو نوشته شده: نگهبانی، زیرزمین، اتاق عمل.");
-  break;
- case"door2":
-  if(flags.keys){subtitle("کلید را در قفل می‌چرخانی...");move(1)}
-  else subtitle("در قفل است. صدای خراش از پشت آن شنیده می‌شود.");
-  break;
- case"monitor":
-  if(!flags.camera){flags.camera=true;subtitle("در تصویر دوربین، موجودی پشت سر تو ایستاده... اما اینجا خالی است.");scare()}
-  else subtitle("تصویر دوربین خاموش شده است.");
-  break;
- case"desk":
-  if(!flags.code){flags.code=true;addItem("رمز ژنراتور 0317");subtitle("روی میز نوشته شده: 0317. برق را برگردان.");}
-  else subtitle("چیزی باقی نمانده.");
-  break;
- case"keys":
-  subtitle("کلیدهای زنگ‌زده... یکی از آن‌ها علامت زیرزمین دارد.");
-  break;
- case"generator":
-  if(!flags.code){subtitle("ژنراتور رمز می‌خواهد.");return}
-  if(!flags.power){
-   let c=prompt("رمز چهاررقمی ژنراتور را وارد کن:");
-   if(c==="0317"){flags.power=true;subtitle("ژنراتور روشن شد... چیزی در تاریکی بیدار شد.");sound("success");}
-   else{subtitle("رمز اشتباه است. صدایی از پشت سرت!");scare()}
-  }else subtitle("ژنراتور روشن است.");
-  break;
- case"electric":
-  subtitle("سیم‌های برق قطع شده‌اند. جعبه ابزار لازم داری.");
-  break;
- case"toolbox":
-  if(!flags.tools){flags.tools=true;addItem("ابزار تعمیر");subtitle("ابزار تعمیر پیدا کردی.");}
-  else subtitle("جعبه خالی است.");
-  break;
- case"surgical":
-  subtitle("روی تخت جراحی یک دستبند بیمارستانی دیده می‌شود...");
-  break;
- case"cabinet":
-  if(!flags.med){flags.med=true;addItem("پرونده پزشکی");subtitle("پرونده‌ای پیدا کردی: بیمار 017 هرگز از این بیمارستان خارج نشده.");}
-  else subtitle("کمد خالی است.");
-  break;
- case"file":
-  if(flags.med){subtitle("در پرونده نوشته شده: «بیمار... هنوز زنده است.»");scare()}
-  else subtitle("پرونده قفل است. باید کلیدش را پیدا کنی.");
-  break;
- case"finaldoor":
-  if(flags.med){
-   subtitle("در باز می‌شود... اما آن سوی در، همان اتاق اول است.");
-   setTimeout(()=>ending(),2200);
-  }else subtitle("در به چیزی فراتر از این بیمارستان باز می‌شود. پرونده را کامل کن.");
-  break;
+
+/* ---------- برنامه مسابقات رفت و برگشت ---------- */
+function makeFixtures(names){
+ let arr=names.slice();
+ if(arr.length%2)arr.push("استراحت");
+ let n=arr.length,rounds=[];
+ for(let r=0;r<n-1;r++){
+  let games=[];
+  for(let i=0;i<n/2;i++){
+   let a=arr[i],b=arr[n-1-i];
+   if(a!=="استراحت"&&b!=="استراحت"){
+    if((r+i)%2===0)games.push({home:a,away:b,played:false});
+    else games.push({home:b,away:a,played:false});
+   }
+  }
+  rounds.push(games);
+  arr=[arr[0],arr[n-1],...arr.slice(1,n-1)];
  }
- save();
+ const second=rounds.map(g=>g.map(x=>({home:x.away,away:x.home,played:false})));
+ return rounds.concat(second);
 }
-function addItem(n){
- if(!inventory.includes(n))inventory.push(n);
- save();
-}
-function randomEvent(){
- let events=[
- "صدای سه ضربه از پشت دیوار شنیده می‌شود...",
- "چراغ برای لحظه‌ای خاموش شد.",
- "نفس سردی پشت گردنت احساس می‌کنی.",
- "یک سایه از گوشه تصویر عبور کرد...",
- "صدای کشیده‌شدن چیزی روی زمین...",
- "کسی نام تو را روی دیوار نوشته است..."
- ];
- subtitle(events[Math.floor(Math.random()*events.length)]);
- if(Math.random()<.5)scare();
-}
-function playRandomScare(){
- if(Math.random()<.65)randomEvent();
- else subtitle("سکوت... سکوتی غیرطبیعی.");
-}
-function scare(){
- document.body.classList.add("scare");
- let f=document.getElementById("flicker");
- f.style.opacity=".8";
- document.getElementById("ghost").style.display="block";
- sound("scare");
- subtitle("او اینجاست...");
- setTimeout(()=>{f.style.opacity="0";document.getElementById("ghost").style.display="none";document.body.classList.remove("scare")},450);
- scareCount++;
-}
-function toggleLight(){
- light=!light;
- document.getElementById("flashlight").style.display=light?"block":"none";
- sound("click");
- subtitle(light?"چراغ‌قوه روشن شد.":"چراغ‌قوه خاموش شد.");
-}
-function openModal(type){
- let box=document.getElementById("modalbox");
- let html="";
- if(type==="inventory"){
-  html="<h3>🎒 وسایل پیدا شده</h3><div id='inventoryItems'>"+
-  (inventory.length?inventory.map(i=>`<div class='item'>${i}</div>`).join(""):"<p>کیف خالی است.</p>")+"</div>";
+function makeMarket(s){
+ let arr=[];
+ for(let i=0;i<24;i++){
+  const p=makePlayer("بازیکن آزاد",pick(["GK","CB","LB","RB","CM","DM","AM","LW","RW","ST"]),i,rnd(58,79));
+  p.value=Math.round(p.value*(i<4?1.5:1));
+  p.wage=Math.round(p.wage*1.1);
+  arr.push(p);
  }
- if(type==="map"){
-  html="<h3>⌖ نقشه بیمارستان</h3>";
-  rooms.forEach((r,i)=>{
-   let locked=(i===1&&!flags.clock)||(i===2&&!flags.door)||(i===3&&!flags.keys)||(i===4&&!flags.power);
-   html+=`<p><button ${locked?"disabled":""} onclick="goRoom(${i})">${locked?"🔒":"●"} ${r.name}</button></p>`;
+ return arr;
+}
+
+/* ---------- ذخیره‌سازی ---------- */
+const SAVE_KEY="football_tycoon_v1_perspolis";
+let state;
+try{
+ const raw=localStorage.getItem(SAVE_KEY);
+ state=raw?JSON.parse(raw):createInitialState();
+ if(!state||!state.teams||!state.fixtures)state=createInitialState();
+}catch(e){state=createInitialState();}
+function save(){
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}
+ catch(e){console.warn("Save failed",e);}
+}
+function club(){return state.teams.find(t=>t.name===state.club);}
+function team(name){return state.teams.find(t=>t.name===name);}
+function sortedTable(){
+ return state.teams.slice().sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+}
+function currentFixture(){
+ return (state.fixtures[state.week-1]||[]).find(f=>f.home===state.club||f.away===state.club);
+}
+function activePlayers(){
+ return club().squad.slice().sort((a,b)=>b.overall-a.overall);
+}
+function playerById(id){
+ for(const t of state.teams){const p=t.squad.find(x=>x.id===id);if(p)return p;}
+ return null;
+}
+function fmtPos(p){return POS_FA[p]||p;}
+function overallTeam(t){
+ const players=t.squad.filter(p=>!p.injury);
+ if(!players.length)return t.rating;
+ return Math.round(players.reduce((a,p)=>a+p.overall,0)/players.length);
+}
+
+/* ---------- رابط کاربری ---------- */
+const TABS=[
+ ["home","خانه"],["squad","ترکیب"],["tactics","تاکتیک"],["match","مسابقه"],
+ ["league","جدول لیگ"],["transfers","نقل‌وانتقالات"],["finance","مالی"],["history","تاریخچه"]
+];
+function render(){
+ $("topStats").innerHTML=`
+ <div class="stat"><small>فصل</small><b>${state.season}</b></div>
+ <div class="stat"><small>هفته</small><b>${state.week} / 34</b></div>
+ <div class="stat"><small>بودجه</small><b>${money(state.cash)}</b></div>
+ <div class="stat"><small>قدرت تیم</small><b>${overallTeam(club())}</b></div>
+ <div class="stat"><small>اعتبار</small><b>${state.reputation}</b></div>
+ <div class="stat"><small>وضعیت</small><b>${state.played?"پایان هفته":"آماده بازی"}</b></div>`;
+ $("nav").innerHTML=TABS.map(([id,label])=>`<button class="${state.selectedTab===id?"active":""}" onclick="tab('${id}')">${label}</button>`).join("");
+ const views={home:homeView,squad:squadView,tactics:tacticsView,match:matchView,league:leagueView,transfers:transfersView,finance:financeView,history:historyView};
+ $("app").innerHTML=(views[state.selectedTab]||homeView)();
+}
+function tab(id){state.selectedTab=id;save();render();}
+
+/* ---------- صفحه خانه ---------- */
+function homeView(){
+ const f=currentFixture();
+ const table=sortedTable();
+ const rank=table.findIndex(t=>t.name===state.club)+1;
+ const last=state.lastMatch;
+ return `
+ <section class="panel">
+  <div class="row"><h2>داشبورد باشگاه</h2><span class="tag">مدیرعامل: شما</span></div>
+  <div class="grid2">
+   <div class="tile"><span class="muted">رتبه در لیگ</span><b>${rank} از ۱۸</b></div>
+   <div class="tile"><span class="muted">امتیاز</span><b>${club().pts}</b></div>
+   <div class="tile"><span class="muted">بازی انجام‌شده</span><b>${club().pl}</b></div>
+   <div class="tile"><span class="muted">تفاضل گل</span><b>${club().gf-club().ga}</b></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>مسابقه بعدی · هفته ${state.week}</h2>
+  ${f?`
+   <div class="matchscore">
+    <div class="teamnames"><span>${f.home}</span><span class="muted">مقابل</span><span>${f.away}</span></div>
+    <div class="score">VS</div>
+    <span class="small">${f.home===state.club?"میزبان":"میهمان"} · لیگ برتر ایران</span>
+   </div>
+   <button class="green" style="width:100%" onclick="startMatch()">ورود به مسابقه</button>
+  `:`<div class="notice">فصل به پایان رسیده است. می‌توانی فصل جدید را آغاز کنی.</div>
+   <button style="width:100%;margin-top:8px" onclick="newSeason()">شروع فصل جدید</button>`}
+ </section>
+ <section class="panel">
+  <h2>وضعیت تیم</h2>
+  <div class="grid2">
+   <div class="tile"><span class="muted">آرایش</span><b>${state.formation}</b></div>
+   <div class="tile"><span class="muted">سبک بازی</span><b>${state.tactic}</b></div>
+   <div class="tile"><span class="muted">بازیکنان</span><b>${club().squad.length} نفر</b></div>
+   <div class="tile"><span class="muted">بازیکنان مصدوم</span><b>${club().squad.filter(p=>p.injury>0).length}</b></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>آخرین نتیجه</h2>
+  ${last?`<div class="matchscore"><div class="teamnames"><span>${last.home}</span><span>${last.away}</span></div><div class="score">${last.hg} - ${last.ag}</div><span class="small">هفته ${last.week}</span></div>`:`<div class="muted">هنوز مسابقه‌ای انجام نشده است.</div>`}
+ </section>
+ <section class="panel">
+  <h2>جدول بالای لیگ</h2>
+  ${table.slice(0,5).map((t,i)=>`<div class="item"><div class="info"><b>${i+1}. ${t.name}</b><span class="small">${t.pl} بازی · ${t.w} برد · ${t.d} مساوی · ${t.l} باخت</span></div><b class="gold">${t.pts} امتیاز</b></div>`).join("")}
+  <button class="secondary" style="width:100%;margin-top:8px" onclick="tab('league')">مشاهده جدول کامل</button>
+ </section>`;
+}
+
+/* ---------- ترکیب ---------- */
+function squadView(){
+ const players=activePlayers();
+ return `<section class="panel">
+ <div class="row"><h2>فهرست بازیکنان پرسپولیس</h2><span class="tag">${players.length} بازیکن</span></div>
+ <div class="grid3">
+ <div class="tile"><span class="small">میانگین قدرت</span><b>${overallTeam(club())}</b></div>
+ <div class="tile"><span class="small">میانگین سن</span><b>${(players.reduce((a,p)=>a+p.age,0)/players.length).toFixed(1)}</b></div>
+ <div class="tile"><span class="small">مصدوم</span><b>${players.filter(p=>p.injury>0).length}</b></div>
+ </div><hr/>
+ <div class="list">${players.map(p=>`
+ <div class="item">
+  <div class="info"><b>${p.name} <span class="pill">${p.pos}</span></b>
+  <span class="small">${fmtPos(p.pos)} · سن ${p.age} · روحیه ${p.morale}</span>
+  <div class="bar"><i style="width:${p.stamina}%"></i></div>
+  <span class="small">آمادگی ${p.stamina}% ${p.injury?`· <span class="bad">مصدوم ${p.injury} هفته</span>`:""}</span>
+  </div>
+  <div style="text-align:center"><b class="gold">${p.overall}</b><span class="small">قدرت</span></div>
+ </div>`).join("")}</div>
+ </section>`;
+}
+
+/* ---------- تاکتیک ---------- */
+function tacticsView(){
+ const options=Object.keys(FORMATIONS);
+ const tactics=["متعادل","مالکیت توپ","ضدحمله","پرس شدید","دفاع فشرده","بازی از کناره‌ها"];
+ const players=activePlayers();
+ return `<section class="panel">
+ <h2>آرایش تیم</h2>
+ <label class="small">انتخاب سیستم</label>
+ <select id="formationSelect" onchange="setFormation(this.value)">
+ ${options.map(x=>`<option ${state.formation===x?"selected":""}>${x}</option>`).join("")}
+ </select>
+ <hr/><h2>سبک بازی</h2>
+ <div class="grid2">${tactics.map(x=>`<button class="${state.tactic===x?"":"secondary"}" onclick="setTactic('${x}')">${x}</button>`).join("")}</div>
+ <hr/><h2>ترکیب پیشنهادی</h2>
+ <div class="fieldgrid">${players.slice(0,11).map((p,i)=>`<div class="fieldslot"><b>${p.pos}</b>${p.name}<br><span class="gold">${p.overall}</span></div>`).join("")}</div>
+ <p class="small">ترکیب پیشنهادی بر اساس قدرت بازیکنان است. انتخاب بازیکنان اصلی در نسخه‌های بعدی به‌صورت دستی قابل تنظیم خواهد بود.</p>
+ </section>`;
+}
+function setFormation(v){if(FORMATIONS[v])state.formation=v;save();render();}
+function setTactic(v){state.tactic=v;save();render();}
+
+/* ---------- جدول لیگ ---------- */
+function leagueView(){
+ const rows=sortedTable();
+ return `<section class="panel">
+ <div class="row"><h2>جدول لیگ برتر ایران</h2><span class="tag">فصل ${state.season}</span></div>
+ <div style="overflow-x:auto"><table>
+ <thead><tr><th>#</th><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل</th><th>تفاضل</th><th>امتیاز</th></tr></thead>
+ <tbody>${rows.map((t,i)=>`<tr class="${t.name===state.club?"me":""}">
+ <td>${i+1}</td><td style="text-align:right">${t.name}</td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}:${t.ga}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody>
+ </table></div>
+ <p class="small">برد ۳ امتیاز · مساوی ۱ امتیاز · باخت صفر امتیاز</p>
+ </section>
+ <section class="panel"><h2>برنامه مسابقات پرسپولیس</h2>
+ <div class="list">${state.fixtures.map((round,i)=>{
+ const f=round.find(x=>x.home===state.club||x.away===state.club);
+ if(!f)return "";
+ return `<div class="item"><div class="info"><b>هفته ${i+1}: ${f.home} - ${f.away}</b><span class="small">${f.played?"برگزار شده":"برگزار نشده"}</span></div><span class="pill">${f.result||"VS"}</span></div>`;
+ }).join("")}</div></section>`;
+}
+
+/* ---------- نقل‌وانتقالات ---------- */
+function transfersView(){
+ return `<section class="panel">
+ <div class="row"><h2>بازار نقل‌وانتقالات</h2><span class="tag">${state.market.length} بازیکن</span></div>
+ <div class="notice">برای خرید بازیکن باید بودجه کافی داشته باشی. بازیکنان خریداری‌شده به ترکیب پرسپولیس اضافه می‌شوند.</div>
+ <hr/><div class="list">${state.market.map(p=>`
+ <div class="item">
+  <div class="info"><b>${p.name} <span class="pill">${p.pos}</span></b>
+  <span class="small">${fmtPos(p.pos)} · ${p.age} سال · قدرت ${p.overall}</span>
+  <span class="small">قیمت: ${money(p.value)} · دستمزد: ${money(p.wage)}</span></div>
+  <button onclick="buyPlayer('${p.id}')">خرید</button>
+ </div>`).join("")||"<div class='muted'>بازیکنی در بازار موجود نیست.</div>"}</div>
+ </section>
+ <section class="panel"><h2>فروش بازیکن</h2>
+ <div class="list">${club().squad.map(p=>`<div class="item"><div class="info"><b>${p.name} · ${p.pos}</b><span class="small">قدرت ${p.overall} · ارزش ${money(p.value)}</span></div><button class="danger" onclick="sellPlayer('${p.id}')">فروش</button></div>`).join("")}</div>
+ </section>`;
+}
+function buyPlayer(id){
+ const i=state.market.findIndex(p=>p.id===id);
+ if(i<0)return;
+ const p=state.market[i];
+ if(state.cash<p.value){alert("بودجه باشگاه برای این خرید کافی نیست.");return;}
+ if(club().squad.length>=30){alert("فهرست تیم به حداکثر ۳۰ بازیکن رسیده است.");return;}
+ state.cash-=p.value;
+ p.team=state.club;p.stamina=100;p.morale=80;
+ club().squad.push(p);state.market.splice(i,1);
+ addHistory("خرید "+p.name+" با مبلغ "+money(p.value));
+ save();render();
+}
+function sellPlayer(id){
+ const i=club().squad.findIndex(p=>p.id===id);
+ if(i<0)return;
+ if(club().squad.length<=11){alert("حداقل ۱۱ بازیکن باید در تیم باقی بمانند.");return;}
+ const p=club().squad[i];
+ const fee=Math.round(p.value*.75);
+ if(!confirm("فروش "+p.name+" به مبلغ "+money(fee)+"؟"))return;
+ club().squad.splice(i,1);state.cash+=fee;
+ addHistory("فروش "+p.name+" به مبلغ "+money(fee));
+ save();render();
+}
+
+/* ---------- مدیریت مالی ---------- */
+function financeView(){
+ const wage=club().squad.reduce((a,p)=>a+p.wage,0);
+ return `<section class="panel"><h2>وضعیت مالی باشگاه</h2>
+ <div class="grid2">
+ <div class="tile"><span class="muted">بودجه فعلی</span><b>${money(state.cash)}</b></div>
+ <div class="tile"><span class="muted">درآمد اسپانسر هر هفته</span><b>${money(state.sponsorIncome)}</b></div>
+ <div class="tile"><span class="muted">حقوق هفتگی بازیکنان</span><b>${money(wage)}</b></div>
+ <div class="tile"><span class="muted">ظرفیت ورزشگاه</span><b>${money(state.stadium)}</b></div>
+ </div><hr/>
+ <h3>گزارش اقتصادی</h3>
+ <div class="item"><span>درآمد اسپانسر</span><b class="good">+${money(state.sponsorIncome)}</b></div>
+ <div class="item"><span>حقوق بازیکنان</span><b class="bad">-${money(wage)}</b></div>
+ <div class="item"><span>سود/زیان هفتگی قبل از مسابقه</span><b class="${state.sponsorIncome-wage>=0?"good":"bad"}">${money(state.sponsorIncome-wage)}</b></div>
+ <p class="small">درآمد بلیت مسابقه‌های خانگی پس از پایان هر بازی محاسبه می‌شود.</p>
+ </section>
+ <section class="panel"><h2>امکانات باشگاه</h2>
+ <div class="item"><div class="info"><b>ورزشگاه</b><span class="small">ارتقای ظرفیت در نسخه‌های بعدی</span></div><span class="pill">${money(state.stadium)} صندلی</span></div>
+ <div class="item"><div class="info"><b>اعتبار باشگاه</b><span class="small">با نتایج خوب افزایش می‌یابد</span></div><b>${state.reputation}/100</b></div>
+ </section>`;
+}
+
+/* ---------- تاریخچه ---------- */
+function historyView(){
+ return `<section class="panel"><h2>تاریخچه باشگاه</h2>
+ ${state.history.length?`<div class="list">${state.history.slice().reverse().map(x=>`<div class="item"><div class="info"><b>${x.title}</b><span class="small">${x.date}</span></div></div>`).join("")}</div>`:"<div class='muted'>هنوز رویدادی ثبت نشده است.</div>"}
+ <hr/><button class="secondary" onclick="exportSave()">دریافت نسخه پشتیبان</button>
+ <button class="secondary" onclick="$('importFile').click()">بازیابی نسخه پشتیبان</button>
+ <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importSave(event)">
+ <button class="danger" style="width:100%;margin-top:12px" onclick="resetGame()">شروع بازی از ابتدا</button>
+ </section>`;
+}
+function addHistory(title){
+ state.history.push({title,date:"فصل "+state.season+" · هفته "+state.week});
+ if(state.history.length>150)state.history.shift();
+}
+
+/* ---------- موتور مسابقه ---------- */
+let matchTimer=null,matchLastTime=0;
+function startMatch(){
+ if(state.played){alert("مسابقه این هفته قبلاً انجام شده است.");return;}
+ const f=currentFixture();
+ if(!f){alert("برای این هفته مسابقه‌ای پیدا نشد.");return;}
+ const home=team(f.home),away=team(f.away);
+ const mySquad=club().squad.filter(p=>!p.injury).slice().sort((a,b)=>b.overall-a.overall);
+ if(mySquad.length<11){alert("برای شروع مسابقه حداقل ۱۱ بازیکن سالم نیاز داری.");return;}
+ const lineup=mySquad.slice(0,11);
+ const opponentSquad=(f.home===state.club?away:home).squad;
+ const match={
+  home:f.home,away:f.away,minute:0,hg:0,ag:0,events:[],
+  running:false,finished:false,homePoss:50,
+  ball:{x:50,y:50,vx:0,vy:0},
+  players:[],lineup:lineup.map(p=>p.id),
+  chanceClock:0,elapsed:0,subUsed:0,
+  homeRating:overallTeam(home),awayRating:overallTeam(away)
+ };
+ for(let i=0;i<22;i++){
+  const isHome=i<11;
+  const n=i%11;
+  const coords=[[8,50],[23,18],[23,39],[23,61],[23,82],[43,28],[43,50],[43,72],[67,23],[67,50],[67,77]];
+  const base=coords[n];
+  match.players.push({
+   id:isHome?lineup[n]?.id:opponentSquad.sort((a,b)=>b.overall-a.overall)[n]?.id,
+   x:isHome?base[0]:100-base[0],y:base[1],
+   tx:isHome?base[0]:100-base[0],ty:base[1],
+   home:isHome,number:n
   });
  }
- if(type==="settings"){
-  html=`<h3>تنظیمات</h3>
-  <p>صدای بازی</p>
-  <button onclick="muted=!muted;initAudio();this.textContent=muted?'🔇 بی‌صدا':'🔊 صدا فعال'">${muted?"🔇 بی‌صدا":"🔊 صدا فعال"}</button>
-  <p>شدت صدا</p><input type="range" min="0" max="100" value="${volume*100}" oninput="volume=this.value/100">
-  <p>نور محیط</p><button onclick="document.getElementById('background').style.filter='brightness(.35) contrast(1.3) saturate(.5)'">تاریک‌تر</button><button onclick="document.getElementById('background').style.filter='brightness(.72) contrast(1.12) saturate(.82)'">روشن‌تر</button>
-  <p>پیشرفت بازی ذخیره می‌شود.</p>`;
+ state.match=match;state.selectedTab="match";save();render();
+ addEvent("سوت آغاز مسابقه به صدا درآمد. بازی شروع شد.");
+}
+function addEvent(text,type=""){
+ if(!state.match)return;
+ state.match.events.push({minute:state.match.minute,text,type});
+ if(state.match.events.length>80)state.match.events.shift();
+}
+function matchView(){
+ const m=state.match;
+ if(!m)return `<section class="panel"><h2>مسابقه</h2><div class="notice">هنوز وارد مسابقه نشده‌ای. از صفحه خانه مسابقه بعدی را شروع کن.</div><button style="width:100%;margin-top:10px" onclick="tab('home')">بازگشت به خانه</button></section>`;
+ const homeIsUs=m.home===state.club;
+ const homeColor=homeIsUs?"#d82736":"#3f8ddd";
+ const awayColor=homeIsUs?"#3f8ddd":"#d82736";
+ return `<section class="panel">
+ <div class="row"><h2>مسابقه زنده · هفته ${state.week}</h2><span class="pill">${m.finished?"پایان مسابقه":m.running?"در حال بازی":"متوقف"}</span></div>
+ <div class="matchscore">
+ <div class="teamnames"><span>${m.home}</span><span>${m.away}</span></div>
+ <div class="score">${m.hg} - ${m.ag}</div>
+ <div class="small">دقیقه ${m.minute} · ${m.minute>=90?"وقت اضافه":""}</div>
+ </div>
+ <canvas id="pitch" class="pitch" width="800" height="470"></canvas>
+ <div class="row" style="margin-top:8px"><span class="small">🔴 پرسپولیس</span><span class="small">🔵 حریف</span></div>
+ <div class="matchcontrols">
+ <button class="green" onclick="toggleMatch()" ${m.finished?"disabled":""}>${m.running?"توقف":"ادامه مسابقه"}</button>
+ <button class="secondary" onclick="advanceMinute()" ${m.finished?"disabled":""}>+ یک دقیقه</button>
+ <button class="secondary" onclick="changeTacticDuringMatch()">تغییر تاکتیک</button>
+ </div>
+ <hr/><div class="row"><h3>گزارش زنده مسابقه</h3><span class="small">${m.events.length} رویداد</span></div>
+ <div class="events" id="eventLog">${m.events.slice().reverse().map(e=>`<div class="event ${e.type}"><b>${e.minute}'</b> ${e.text}</div>`).join("")||"در انتظار شروع مسابقه..."}</div>
+ </section>
+ <section class="panel">
+ <h2>آمار مسابقه</h2>
+ <div class="grid3">
+ <div class="tile"><span class="small">مالکیت تقریبی</span><b>${Math.round(m.homePoss)}٪</b></div>
+ <div class="tile"><span class="small">شوت‌ها</span><b>${m.homeShots||0} - ${m.awayShots||0}</b></div>
+ <div class="tile"><span class="small">موقعیت خطرناک</span><b>${m.homeChances||0} - ${m.awayChances||0}</b></div>
+ </div>
+ </section>
+ ${m.finished?`<section class="panel"><h2>نتیجه نهایی</h2><div class="notice">${m.home} ${m.hg} - ${m.ag} ${m.away}<br>مسابقه به پایان رسید. نتایج سایر دیدارهای هفته نیز ثبت شده‌اند.</div><button class="green" style="width:100%;margin-top:10px" onclick="finishWeek()">ثبت هفته و ادامه فصل</button></section>`:""}
+ `;
+}
+function toggleMatch(){
+ const m=state.match;if(!m||m.finished)return;
+ m.running=!m.running;
+ if(m.running){
+  matchLastTime=Date.now();
+  if(matchTimer)clearInterval(matchTimer);
+  matchTimer=setInterval(()=>{
+   if(!state.match||!state.match.running){clearInterval(matchTimer);return;}
+   const now=Date.now(),delta=now-matchLastTime;matchLastTime=now;
+   state.match.elapsed+=delta;
+   const steps=Math.floor(state.match.elapsed/650);
+   if(steps>0){
+    state.match.elapsed-=steps*650;
+    for(let i=0;i<steps;i++)simulateMinute();
+   }
+   drawPitch();updateMatchText();
+   if(state.match.minute>=90)endMatch();
+  },100);
+ }else{
+  clearInterval(matchTimer);matchTimer=null;
  }
- box.innerHTML=html+"<hr style='border-color:#411018'><button onclick='closeModal()'>بستن</button>";
- document.getElementById("modal").style.display="flex";
+ render();
 }
-function goRoom(n){current=n;showRoom();closeModal();sound("door")}
-function closeModal(){document.getElementById("modal").style.display="none"}
-function ending(){
- document.getElementById("scene").innerHTML=`
- <div style="position:absolute;inset:0;background:radial-gradient(ellipse,#45000b,#000);display:grid;place-items:center;text-align:center;padding:20px">
- <div><h1 style="color:#c21c30">THE LAST ROOM</h1>
- <p style="line-height:2">«تو از بیمارستان خارج نشدی...»</p>
- <p style="color:#999">پرونده 017 هنوز باز است.</p>
- <button class="redbtn" onclick="localStorage.removeItem('lastroomSave');location.reload()">شروع دوباره</button></div></div>`;
- sound("scare");
+function advanceMinute(){
+ const m=state.match;if(!m||m.finished)return;
+ if(m.running)toggleMatch();
+ simulateMinute();
+ if(m.minute>=90)endMatch();
+ render();drawPitch();
 }
-setInterval(()=>{
- if(!audioCtx||muted)return;
- if(Math.random()<.12)sound("heartbeat");
-},6500);
+function simulateMinute(){
+ const m=state.match;if(!m||m.finished)return;
+ m.minute++;
+ const home=team(m.home),away=team(m.away);
+ const userHome=m.home===state.club;
+ const homePower=overallTeam(home)+(state.tactic==="مالکیت توپ"&&userHome?2:0)+(state.tactic==="پرس شدید"&&userHome?1:0);
+ const awayPower=overallTeam(away);
+ const powerDiff=homePower-awayPower;
+ m.homePoss=Math.max(28,Math.min(72,50+powerDiff*.65+rnd(-5,5)));
+ if(m.minute%4===0){
+  const side=Math.random()<(0.5+powerDiff*.012)?"home":"away";
+  const isUser=(side==="home")===userHome;
+  const tactic=isUser?state.tactic:"متعادل";
+  let chance=0.16+(side==="home"?0.025:0)+(tactic==="ضدحمله"?0.025:0);
+  if(tactic==="دفاع فشرده")chance-=0.04;
+  if(Math.random()<chance){
+   const scorer=pick((side==="home"?home:away).squad.filter(p=>p.pos==="ST"||p.pos==="RW"||p.pos==="LW"||p.pos==="AM"));
+   const text=pick([
+    "با یک پاس عمقی به محوطه جریمه رسید.",
+    "از سمت راست حمله خطرناکی شکل گرفت.",
+    "شوت از پشت محوطه جریمه زده شد.",
+    "ارسال خطرناک از جناح چپ انجام شد.",
+    "دروازه‌بان توپ را دفع کرد."
+   ]);
+   if(side==="home")m.homeChances=(m.homeChances||0)+1;else m.awayChances=(m.awayChances||0)+1;
+   if(Math.random()<0.45){
+    if(side==="home")m.homeShots=(m.homeShots||0)+1;else m.awayShots=(m.awayShots||0)+1;
+    const goalChance=Math.max(.12,Math.min(.48,.22+powerDiff*.006+(isUser&&tactic==="پرس شدید"?.015:0)));
+    if(Math.random()<goalChance){
+     if(side==="home")m.hg++;else m.ag++;
+     if(scorer)scorer.goals++;
+     addEvent("⚽ گل! "+(scorer?scorer.name:"مهاجم")+" با ضربه‌ای دقیق توپ را وارد دروازه کرد.", "goal");
+    }else addEvent("شوت خطرناک بود، اما دروازه‌بان توپ را مهار کرد.");
+   }else addEvent(text);
+  }
+ }
+ if(m.minute===45)addEvent("پایان نیمه اول. بازیکنان برای استراحت به رختکن می‌روند.");
+ if(m.minute===46)addEvent("نیمه دوم آغاز شد.");
+ if(m.minute===60&&Math.random()<.5)addEvent("تیم‌ها در حال گرم کردن بازیکنان ذخیره هستند.");
+ if(m.minute===75&&Math.random()<.4)addEvent("فشار مسابقه در دقایق پایانی افزایش پیدا کرده است.");
+ // حرکت تدریجی بازیکنان در زمین
+ m.players.forEach(p=>{
+  const direction=p.home?1:-1;
+  p.tx=Math.max(5,Math.min(95,p.x+rnd(-15,15)+direction*2));
+  p.ty=Math.max(7,Math.min(93,p.y+rnd(-17,17)));
+ });
+ m.ball.x=Math.max(8,Math.min(92,m.ball.x+rnd(-18,18)));
+ m.ball.y=Math.max(8,Math.min(92,m.ball.y+rnd(-16,16)));
+ if(m.minute%8===0){
+  club().squad.forEach(p=>{p.stamina=Math.max(45,p.stamina-rnd(1,3));});
+ }
+}
+function endMatch(){
+ const m=state.match;if(!m||m.finished)return;
+ m.minute=90;m.finished=true;m.running=false;
+ if(matchTimer)clearInterval(matchTimer);matchTimer=null;
+ const f=currentFixture();
+ if(f){f.played=true;f.result=m.hg+" - "+m.ag;}
+ const h=team(m.home),a=team(m.away);
+ updateTeamResult(h,a,m.hg,m.ag);
+ const userWin=(m.home===state.club&&m.hg>m.ag)||(m.away===state.club&&m.ag>m.hg);
+ const userDraw=m.hg===m.ag;
+ if(userWin){state.reputation=Math.min(100,state.reputation+2);addEvent("پایان مسابقه: پیروزی ارزشمند پرسپولیس!","goal");}
+ else if(userDraw){addEvent("پایان مسابقه: بازی با نتیجه مساوی به پایان رسید.");}
+ else{state.reputation=Math.max(1,state.reputation-2);addEvent("پایان مسابقه: شکست پرسپولیس. باید برای بازی بعدی آماده شویم.","warn");}
+ club().squad.forEach(p=>{p.apps++;p.stamina=Math.max(45,p.stamina-rnd(3,8));if(Math.random()<.018)p.injury=rnd(1,3);});
+ state.cash+=Math.round(state.stadium*.6*150);
+ state.cash+=state.sponsorIncome;
+ const wage=club().squad.reduce((sum,p)=>sum+p.wage,0);
+ state.cash-=wage;
+ state.lastMatch={home:m.home,away:m.away,hg:m.hg,ag:m.ag,week:state.week};
+ addHistory("نتیجه مسابقه: "+m.home+" "+m.hg+" - "+m.ag+" "+m.away);
+ // بازی سایر تیم‌ها
+ simulateOtherFixtures(f);
+ save();render();
+}
+function updateTeamResult(h,a,hg,ag){
+ h.pl++;a.pl++;h.gf+=hg;h.ga+=ag;a.gf+=ag;a.ga+=hg;
+ if(hg>ag){h.w++;h.pts+=3;a.l++;}
+ else if(hg<ag){a.w++;a.pts+=3;h.l++;}
+ else{h.d++;a.d++;h.pts++;a.pts++;}
+}
+function simulateOtherFixtures(ourFixture){
+ const round=state.fixtures[state.week-1]||[];
+ round.forEach(f=>{
+  if(f===ourFixture||f.played)return;
+  const h=team(f.home),a=team(f.away);
+  const ratingH=overallTeam(h)+2,ratingA=overallTeam(a);
+  const hg=Math.max(0,Math.min(5,Math.round(rnd(0,2)+(ratingH-ratingA)/18)));
+  const ag=Math.max(0,Math.min(5,Math.round(rnd(0,2)+(ratingA-ratingH)/20)));
+  f.played=true;f.result=hg+" - "+ag;
+  updateTeamResult(h,a,hg,ag);
+ });
+}
+function finishWeek(){
+ if(!state.match?.finished)return;
+ state.played=true;
+ state.match=null;
+ state.week++;
+ if(state.week>34){
+  state.week=35;
+  alert("فصل به پایان رسید! قهرمان لیگ: "+sortedTable()[0].name);
+ }
+ // ریکاوری و مصدومیت
+ state.teams.forEach(t=>t.squad.forEach(p=>{
+  p.stamina=Math.min(100,p.stamina+rnd(8,15));
+  if(p.injury>0)p.injury--;
+  p.morale=Math.max(40,Math.min(100,p.morale+rnd(-2,3)));
+ }));
+ state.played=false;
+ save();state.selectedTab="home";render();
+}
+function changeTacticDuringMatch(){
+ const opts=["متعادل","مالکیت توپ","ضدحمله","پرس شدید","دفاع فشرده","بازی از کناره‌ها"];
+ const n=opts.indexOf(state.tactic);
+ state.tactic=opts[(n+1)%opts.length];
+ addEvent("تغییر تاکتیک پرسپولیس: "+state.tactic);
+ save();render();
+}
+function drawPitch(){
+ const c=$("pitch");if(!c||!state.match)return;
+ const ctx=c.getContext("2d"),m=state.match;
+ const w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
+ ctx.fillStyle="#17663f";ctx.fillRect(0,0,w,h);
+ for(let i=0;i<8;i++){ctx.fillStyle=i%2?"rgba(255,255,255,.025)":"rgba(0,0,0,.025)";ctx.fillRect(i*w/8,0,w/8,h);}
+ ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=3;
+ ctx.strokeRect(18,18,w-36,h-36);
+ ctx.beginPath();ctx.moveTo(w/2,18);ctx.lineTo(w/2,h-18);ctx.stroke();
+ ctx.beginPath();ctx.arc(w/2,h/2,65,0,Math.PI*2);ctx.stroke();
+ ctx.strokeRect(18,h*.25,115,h*.5);ctx.strokeRect(w-133,h*.25,115,h*.5);
+ ctx.strokeRect(18,h*.37,45,h*.26);ctx.strokeRect(w-63,h*.37,45,h*.26);
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(w/2,h/2,4,0,Math.PI*2);ctx.fill();
+ m.players.forEach((p,i)=>{
+  p.x+=(p.tx-p.x)*.12;p.y+=(p.ty-p.y)*.12;
+  const x=p.x/100*w,y=p.y/100*h;
+  ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);
+  ctx.fillStyle=p.home?"#e42d42":"#398fe0";ctx.fill();
+  ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#fff";ctx.font="bold 10px Tahoma";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(String(i%11+1),x,y);
+ });
+ const bx=m.ball.x/100*w,by=m.ball.y/100*h;
+ ctx.beginPath();ctx.arc(bx,by,7,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#222";ctx.stroke();
+}
+function updateMatchText(){
+ const log=$("eventLog"),m=state.match;
+ if(log&&m)log.innerHTML=m.events.slice().reverse().map(e=>`<div class="event ${e.type}"><b>${e.minute}'</b> ${e.text}</div>`).join("");
+ const score=document.querySelector(".score");
+ if(score&&m)score.textContent=m.hg+" - "+m.ag;
+ const minute=document.querySelector(".matchscore .small");
+ if(minute&&m)minute.textContent="دقیقه "+m.minute;
+}
+
+/* ---------- فصل جدید و پشتیبان ---------- */
+function newSeason(){
+ if(!confirm("فصل جدید شروع شود؟ آمار لیگ از صفر آغاز می‌شود. بازیکنان و بودجه حفظ می‌شوند."))return;
+ state.season++;state.week=1;
+ state.teams.forEach(t=>{t.pts=0;t.pl=0;t.w=0;t.d=0;t.l=0;t.gf=0;t.ga=0;t.squad.forEach(p=>{p.stamina=100;p.injury=0;p.morale=Math.min(100,p.morale+5);});});
+ state.fixtures=makeFixtures(state.teams.map(t=>t.name));
+ state.played=false;state.lastMatch=null;state.match=null;
+ state.market=makeMarket(state);
+ addHistory("آغاز فصل "+state.season);
+ save();render();
+}
+function exportSave(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="football-tycoon-save.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importSave(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data.teams||!data.fixtures)throw Error();
+   state=data;save();render();alert("بازی با موفقیت بازیابی شد.");
+  }catch(err){alert("فایل ذخیره معتبر نیست.");}
+ };
+ reader.readAsText(file);
+}
+function resetGame(){
+ if(!confirm("تمام پیشرفت فعلی پاک شود و بازی از ابتدا شروع شود؟"))return;
+ if(matchTimer)clearInterval(matchTimer);
+ localStorage.removeItem(SAVE_KEY);
+ state=createInitialState();save();render();
+}
+
+/* ---------- آغاز ---------- */
+render();
+if(state.match&&!state.match.finished){
+ state.match.running=false;
+ state.selectedTab="match";
+ render();
+ drawPitch();
+}
 </script>
 </body>
 </html>
