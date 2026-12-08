@@ -7,640 +7,689 @@
 <meta name="theme-color" content="#080711">
 <title>LUCKY WORLD — NEON ELITE</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-:root{
---bg:#080711;--panel:#111020;--panel2:#19162b;--pink:#ff29c6;
---cyan:#00eaff;--purple:#9d4dff;--green:#b7ff00;
---gold:#ffe45c;--white:#f8f5ff;--muted:#aaa4c5;
-}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
+:root{--bg:#080711;--panel:#131124;--pink:#ff2bd6;--cyan:#00eaff;--purple:#9b5cff;--green:#39ff88;--yellow:#ffe45c;--text:#f7f4ff;--muted:#aaa4c4}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -15%,#35204c 0,#111020 38%,#080711 75%);color:var(--white);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{text-align:center;padding:25px 12px 12px}
-.logo{font-size:clamp(34px,9vw,58px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 7px var(--pink),0 0 22px var(--pink),0 0 45px #a000ff;line-height:1.3}
-.logo span{color:var(--cyan);text-shadow:0 0 8px var(--cyan),0 0 25px var(--cyan)}
-.sub{font-size:10px;letter-spacing:4px;color:#b9a9dc;margin-top:5px}
-.brandline{width:150px;height:2px;margin:13px auto;background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),transparent);box-shadow:0 0 12px var(--pink)}
-.wrap{max-width:950px;margin:auto;padding:0 13px 35px}
-.top{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0 15px}
-.tag{background:#171326;border:1px solid #44305d;padding:7px 12px;border-radius:30px;font-size:11px;color:#d9d0f0}
-.tag b{color:var(--cyan)}
-.players{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0}
-.player{position:relative;overflow:hidden;text-align:center;padding:14px 8px;border-radius:17px;background:linear-gradient(145deg,#21142f,#11101f);border:1px solid #45305a;transition:.3s}
-.player:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--pink);box-shadow:0 0 15px var(--pink)}
-.player:nth-child(2):before{background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
-.player.active{border-color:var(--pink);box-shadow:0 0 12px #ff29c655,0 0 32px #ff29c622;transform:translateY(-2px)}
-.player:nth-child(2).active{border-color:var(--cyan);box-shadow:0 0 15px #00eaff55}
-.pname{font-weight:800;font-size:16px}
-.score{font-size:28px;font-weight:900;color:var(--gold);text-shadow:0 0 12px #ffe45c55}
-.small{font-size:10px;color:var(--muted)}
-.panel{background:linear-gradient(145deg,#171427f5,#0e0d1bf5);border:1px solid #342849;border-radius:19px;padding:15px;margin:13px 0;box-shadow:0 12px 35px #0006;position:relative}
-.panel:before{content:"";position:absolute;top:-1px;right:18px;width:75px;height:2px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
-.panel h3{margin:0 0 13px;font-size:15px;font-weight:800}
-.panel h3 em{font-style:normal;color:var(--cyan);margin-left:7px}
-.status{background:#0b0a16;border:1px solid #3a2a50;padding:12px;border-radius:12px;line-height:1.9;font-size:12px;margin-top:10px}
-label{display:block;font-size:11px;color:#c5b9df;margin:10px 0 5px}
-input,select{width:100%;padding:10px;background:#090914;border:1px solid #403153;border-radius:10px;color:white;outline:none;min-width:0}
-input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 10px #00eaff22}
-input[type=color]{height:42px;padding:4px}
-input[type=range]{padding:0;accent-color:var(--pink)}
-.btn{border:1px solid #8a47a9;border-radius:11px;padding:11px 14px;color:white;background:linear-gradient(135deg,#a329a6,#5226a5);box-shadow:0 0 14px #9d4dff33;font-weight:800}
-.btn:hover{filter:brightness(1.2)}
-.btn.cyan{background:linear-gradient(135deg,#007f9e,#1742a4);border-color:var(--cyan)}
-.btn.pink{background:linear-gradient(135deg,#ff29c6,#a10d80);border-color:#ff8be3;box-shadow:0 0 15px #ff29c655}
-.btn.green{background:linear-gradient(135deg,#8cce00,#327b28);border-color:var(--green);color:#101300}
-.btn.dark{background:#211b32;border-color:#514166}
-.btn.red{background:linear-gradient(135deg,#b51e5d,#63123f);border-color:#ff4e9b}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.row{display:flex;gap:9px}
-.row>*{flex:1;min-width:0}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.game{background:linear-gradient(145deg,#21172f,#11101d);border:1px solid #433052;border-radius:15px;padding:13px 5px;min-height:100px;color:white;transition:.2s}
-.game:hover,.game.active{border-color:var(--pink);box-shadow:0 0 17px #ff29c633;transform:translateY(-2px)}
-.game .ico{font-size:30px;display:block;margin-bottom:5px;filter:drop-shadow(0 0 8px #ff29c6)}
-.game strong{font-size:12px}
-.game small{display:block;color:#a89bbd;font-size:9px;margin-top:4px}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#211039,transparent 35%),radial-gradient(ellipse at 90% 15%,#082b38,transparent 32%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+header{padding:22px 14px;text-align:center;border-bottom:1px solid #302044;background:#090814eF;position:sticky;top:0;z-index:5}
+.logo{font-size:clamp(25px,7vw,38px);font-weight:900;color:#fff;text-shadow:0 0 8px var(--pink),0 0 22px var(--pink),0 0 38px var(--cyan)}
+.sub{font-size:11px;color:var(--cyan);letter-spacing:3px}
+.wrap{max-width:950px;margin:auto;padding:14px}
+h2{font-size:17px;margin:6px 0 12px;color:var(--cyan)}
+h3{font-size:15px;margin:0 0 9px}
+.panel{background:linear-gradient(145deg,#171427ed,#0e0d1bed);border:1px solid #3b315b;border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 0 22px #8c36ff12}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.player{border:1px solid var(--cyan);border-radius:15px;padding:12px;background:#07192388}
+.player.sam{border-color:var(--pink);background:#220c2588}
+.player strong{font-size:16px}
+.balance{font-size:22px;font-weight:900;color:var(--green);margin-top:5px}
+.small{font-size:11px;color:var(--muted)}
+.btn{border:1px solid var(--cyan);color:#fff;background:#102633;border-radius:12px;padding:10px 13px;font:700 13px Vazirmatn;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.pink{border-color:var(--pink);background:#2b102b}
+.purple{border-color:var(--purple);background:#201333}
+.green{border-color:var(--green);background:#0d281d}
+.yellow{border-color:var(--yellow);background:#2b2610}
+.danger{border-color:#ff5577;background:#30121b}
+input,select{width:100%;background:#090815;border:1px solid #494064;color:white;border-radius:10px;padding:10px;font:14px Vazirmatn;outline:none}
+label{font-size:12px;color:var(--muted);display:block;margin:7px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.game{min-height:85px;text-align:right;padding:12px;border:1px solid #44335f;border-radius:14px;background:linear-gradient(135deg,#1b1530,#10101d);cursor:pointer}
+.game b{display:block;color:#fff;font-size:14px}
+.game span{font-size:11px;color:var(--muted)}
+.ticket{border:1px solid #51466d;border-radius:14px;padding:12px;background:#121020;margin:9px 0}
+.ticket h3{margin-bottom:4px}
+.ticket .price{color:var(--yellow);font-weight:900}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}
+.tab{white-space:nowrap}
 .hidden{display:none!important}
-.gamearea{text-align:center;min-height:200px}
-.gamearea h2{color:var(--cyan);text-shadow:0 0 12px #00eaff66;font-size:21px}
-.hint{font-size:11px;color:var(--muted);line-height:1.9}
-.result{background:#0a0915;border:1px solid #49315c;border-radius:13px;padding:13px;margin:13px 0;line-height:1.9;font-size:13px}
-.neon{color:var(--gold);text-shadow:0 0 12px #ffe45c77}
-.muted{color:var(--muted);font-size:10px}
-.editor{border:1px solid #443052;background:#0d0b19;border-radius:13px;padding:10px;margin:9px 0}
-.editorhead{display:flex;justify-content:space-between;align-items:center;color:var(--cyan);font-size:12px;font-weight:bold}
-.entry{display:grid;grid-template-columns:minmax(0,1fr) 75px 48px 35px;gap:6px;margin-top:8px;align-items:center}
-.entry input{padding:8px;font-size:11px}
-.entry button{border:0;border-radius:8px;background:#8e225d;color:white;height:37px}
-.entry .colorinput{padding:3px}
-.addrow{width:100%;margin-top:8px}
-.slot{display:flex;justify-content:center;gap:8px;margin:25px auto}
-.reel{width:75px;height:83px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#28213b,#0d0b18);border:2px solid var(--pink);box-shadow:inset 0 0 20px #ff29c622,0 0 13px #ff29c633;font-size:40px}
-.wheelbox{position:relative;width:min(82vw,330px);margin:18px auto}
-.pointer{position:absolute;z-index:3;top:-10px;left:calc(50% - 13px);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:29px solid var(--gold);filter:drop-shadow(0 0 7px var(--gold))}
-#wheel{width:100%;aspect-ratio:1;border-radius:50%;border:6px solid #d5b6ff;box-shadow:0 0 12px var(--pink),0 0 35px #9d4dff88;transition:transform 4.5s cubic-bezier(.12,.75,.13,1)}
-.wheelcenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#100b20;border:3px solid var(--gold);box-shadow:0 0 15px var(--gold);display:grid;place-items:center;font-size:12px;font-weight:900}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:430px;margin:20px auto}
-.pick{height:88px;border-radius:12px;border:1px solid var(--pink);background:linear-gradient(145deg,#6823a4,#15102a);color:white;font-size:27px;box-shadow:0 0 12px #ff29c633}
-.pick.open{background:linear-gradient(145deg,#ffe45c,#ff8b35);color:#261400;font-size:12px;font-weight:bold}
-.scratchbox{position:relative;width:min(100%,340px);height:150px;margin:18px auto;border:2px solid var(--cyan);border-radius:14px;overflow:hidden;box-shadow:0 0 16px #00eaff33}
-#scratchReveal{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#25113c,#111d39);font-size:22px;font-weight:900;color:var(--gold)}
-#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.historyitem{padding:10px 2px;border-bottom:1px solid #342744;font-size:11px;line-height:1.9}
-.historyitem:last-child{border:0}
-.lottery-stage{height:110px;overflow:hidden;border:2px solid var(--pink);border-radius:15px;background:#090814;display:grid;place-items:center;margin:15px auto;max-width:440px;box-shadow:0 0 18px #ff29c644}
-.lottery-window{font-size:22px;font-weight:900;color:var(--gold);text-shadow:0 0 14px #ffe45c88;padding:12px}
-.lottery-pointer{color:var(--cyan);font-size:12px}
-.doorgrid,.boxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:450px;margin:18px auto}
-.door,.mysterybox{min-height:110px;border:1px solid var(--purple);border-radius:14px;background:linear-gradient(145deg,#45206e,#151025);color:white;font-size:34px;box-shadow:0 0 13px #9d4dff33}
-.door small,.mysterybox small{display:block;font-size:10px}
-.door.open,.mysterybox.open{background:linear-gradient(145deg,#ffe45c,#b84d8b);color:#1b1020;font-size:13px;font-weight:bold}
-.gridtreasure{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:350px;margin:15px auto}
-.cell{aspect-ratio:1;border:1px solid var(--cyan);border-radius:9px;background:linear-gradient(145deg,#202044,#10101e);color:white;font-size:23px}
-.cell.open{background:#35234b;border-color:var(--gold)}
-.dice{font-size:58px;display:inline-block;margin:12px;filter:drop-shadow(0 0 12px var(--cyan))}
-.numberdisplay{font-size:42px;font-weight:900;color:var(--gold);text-shadow:0 0 16px #ffe45c66}
-footer{text-align:center;color:#756b91;font-size:10px;padding:22px}
-@media(max-width:440px){
-.games{grid-template-columns:repeat(2,1fr)}
-.panel{padding:12px}
-.reel{width:60px;height:72px}
-.row{gap:6px}
-.entry{grid-template-columns:minmax(0,1fr) 55px 42px 32px;gap:4px}
-.entry input{font-size:10px;padding:7px 5px}
-}
+.big{font-size:25px;font-weight:900;color:var(--pink);text-align:center;margin:10px}
+.history{font-size:12px;border-bottom:1px solid #29243d;padding:8px 0;color:#ddd}
+.tag{display:inline-block;border:1px solid #4a4264;border-radius:20px;padding:3px 8px;font-size:10px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:390px;margin:12px auto;background:#05050c;padding:5px;border:1px solid #44375e;border-radius:10px}
+.cell{aspect-ratio:1;border-radius:3px;background:#1a1830;border:1px solid #2b2741;cursor:pointer}
+.cell.filled{background:linear-gradient(135deg,var(--cyan),#456bff);box-shadow:0 0 7px #00eaff88;border:0}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.piece{border:1px solid #50416c;border-radius:12px;padding:7px;background:#171329;text-align:center;min-height:78px;cursor:pointer}
+.piece.selected{border-color:var(--pink);box-shadow:0 0 12px #ff2bd655}
+.mini{display:grid;gap:2px;justify-content:center;margin:6px auto}
+.mini i{width:14px;height:14px;background:#00eaff;border-radius:3px}
+.modal{position:fixed;inset:0;background:#000b;z-index:10;display:flex;align-items:center;justify-content:center;padding:15px}
+.dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:#131126;border:1px solid var(--pink);border-radius:18px;padding:17px;box-shadow:0 0 35px #ff2bd633}
+.footer{text-align:center;color:#716b88;font-size:10px;padding:18px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">LUCKY <span>WORLD</span></div>
-<div class="sub">NEON ELITE · AMIR × SAMIRA</div>
-<div class="brandline"></div>
-<div class="top">
-<span class="tag">✦ PRIVATE ARCADE</span>
-<span class="tag">دو نفره <b>نوبتی</b></span>
-<span class="tag">نسخه ۳.۰</span>
-</div>
+ <div class="logo">LUCKY WORLD</div>
+ <div class="sub">NEON ELITE · AMIR × SAMIRA</div>
 </header>
 
 <div class="wrap">
-<div class="players">
-<div class="player active" id="p0"><div class="pname">👑 امیر</div><div class="score" id="s0">۰</div><div class="small">تعداد برد</div></div>
-<div class="player" id="p1"><div class="pname">💖 سمیرا</div><div class="score" id="s1">۰</div><div class="small">تعداد برد</div></div>
-</div>
-
 <section class="panel">
-<h3><em>✦</em> مرکز مسابقه</h3>
-<div class="row">
-<div><div class="small">نوبت فعلی</div><b class="neon" id="turn">امیر</b></div>
-<div><div class="small">بازی انتخابی</div><b id="gameName">انتخاب نشده</b></div>
+ <div class="row between">
+  <h2>حساب‌های اختصاصی</h2>
+  <span class="tag">موجودی مجازی · تومان</span>
+ </div>
+ <div class="players">
+  <div class="player">
+   <strong>⚡ امیر</strong>
+   <div class="balance" id="bal0">۲۰۰٬۰۰۰</div>
+   <div class="small">تومان موجودی</div>
+   <div class="small" id="free0">۴ بلیت رایگان</div>
+  </div>
+  <div class="player sam">
+   <strong>💗 سمیرا</strong>
+   <div class="balance" id="bal1">۲۰۰٬۰۰۰</div>
+   <div class="small">تومان موجودی</div>
+   <div class="small" id="free1">۴ بلیت رایگان</div>
+  </div>
+ </div>
+ <div class="row" style="margin-top:12px">
+  <button class="btn" onclick="show('wallet')">👛 کیف پول‌ها</button>
+  <button class="btn pink" onclick="show('store')">🛍️ LUCKY STORE</button>
+  <button class="btn purple" onclick="show('jackpot')">🎟️ بخت‌آزمایی</button>
+ </div>
+</section>
+
+<nav class="tabs">
+ <button class="btn tab" onclick="show('home')">خانه و بازی‌ها</button>
+ <button class="btn tab" onclick="show('block')">🧩 بلاک پازل</button>
+ <button class="btn tab" onclick="show('history')">📜 سوابق</button>
+ <button class="btn tab" onclick="show('settings')">⚙️ تنظیمات</button>
+</nav>
+
+<main id="home">
+ <section class="panel">
+  <div class="row between">
+   <h2>🎮 مجموعه بازی‌ها</h2>
+   <span class="tag">۱۱ بازی شانسی</span>
+  </div>
+  <p class="small">بازی‌ها دونفره و نوبتی هستند. پیش از هر دور، بازیکن و جایزه را مشخص کنید.</p>
+  <div class="grid" id="games"></div>
+ </section>
+</main>
+
+<main id="wallet" class="hidden">
+ <section class="panel">
+  <h2>👛 کیف پول مستقل</h2>
+  <div class="row">
+   <button class="btn" onclick="walletView=0;renderWallet()">حساب امیر</button>
+   <button class="btn pink" onclick="walletView=1;renderWallet()">حساب سمیرا</button>
+  </div>
+  <div id="walletContent"></div>
+ </section>
+</main>
+
+<main id="store" class="hidden">
+ <section class="panel">
+  <div class="row between">
+   <h2>🛍️ LUCKY STORE</h2>
+   <span class="tag">فروشگاه مجازی</span>
+  </div>
+  <p class="small">بلیت‌های ویژه قرعه‌کشی. هر حساب موجودی و سابقه مستقل دارد.</p>
+  <div id="storeList"></div>
+ </section>
+</main>
+
+<main id="jackpot" class="hidden">
+ <section class="panel">
+  <h2>🎟️ LUCKY JACKPOT</h2>
+  <div id="jackpotContent"></div>
+ </section>
+</main>
+
+<main id="block" class="hidden">
+ <section class="panel">
+  <div class="row between">
+   <h2>🧩 NEON BLOCK PUZZLE</h2>
+   <span class="tag">۱۰ × ۱۰</span>
+  </div>
+  <label>حساب بازیکن</label>
+  <select id="blockPlayer" onchange="startBlock()">
+   <option value="0">امیر</option>
+   <option value="1">سمیرا</option>
+  </select>
+  <div class="row between">
+   <span>امتیاز: <b id="score">۰</b></span>
+   <span>رکورد: <b id="best">۰</b></span>
+   <button class="btn pink" onclick="startBlock()">شروع دوباره</button>
+  </div>
+  <div id="board" class="board"></div>
+  <p class="small" style="text-align:center">یک قطعه را انتخاب کن، سپس روی خانه شروع آن در صفحه بزن. ردیف یا ستون کامل حذف می‌شود.</p>
+  <div id="pieces" class="pieces"></div>
+  <div id="blockMsg" class="small" style="text-align:center;margin-top:10px"></div>
+  <div class="small">پاداش فقط برای عبور از رکوردهای جدید پرداخت می‌شود؛ هر مرحله فقط یک بار برای هر حساب.</div>
+ </section>
+</main>
+
+<main id="history" class="hidden">
+ <section class="panel">
+  <h2>📜 تاریخچه و آمار</h2>
+  <div id="historyList"></div>
+  <button class="btn danger" onclick="clearHistory()">پاک‌کردن سوابق</button>
+ </section>
+</main>
+
+<main id="settings" class="hidden">
+ <section class="panel">
+  <h2>⚙️ تنظیمات</h2>
+  <p class="small">اطلاعات فقط روی همین مرورگر ذخیره می‌شود.</p>
+  <button class="btn danger" onclick="resetAll()">بازنشانی کامل بازی</button>
+ </section>
+</main>
+
+<div class="footer">LUCKY WORLD · تمام موجودی‌ها و جوایز صرفاً مجازی‌اند و ارزش نقدی ندارند.</div>
 </div>
-<div class="status" id="status">ابتدا یک بازی انتخاب کن، سپس جایزه مسابقه را تعیین کن.</div>
-</section>
 
-<section class="panel">
-<h3><em>01</em> جایزه این مسابقه</h3>
-<label>عنوان جایزه</label>
-<input id="prizeTitle" placeholder="مثلاً جایزه ویژه امشب">
-<div class="row">
-<div><label>نوع جایزه</label><select id="prizeType"><option value="money">💰 پول</option><option value="gift">🎁 هدیه</option><option value="both">💎 ترکیبی / توافقی</option></select></div>
-<div><label>مبلغ یا توضیحات</label><input id="prizeValue" placeholder="مثلاً ۱۰۰ تومان یا شام دونفره"></div>
+<div id="modal" class="modal hidden">
+ <div class="dialog">
+  <div class="row between">
+   <h2 id="modalTitle">بازی</h2>
+   <button class="btn danger" onclick="closeModal()">✕</button>
+  </div>
+  <div id="modalBody"></div>
+ </div>
 </div>
-<button class="btn pink" style="width:100%;margin-top:12px" onclick="startMatch()">ثبت جایزه و آماده‌سازی مسابقه</button>
-<p class="muted">جایزه فقط توافقی است؛ بازی هیچ پرداخت یا انتقال پولی انجام نمی‌دهد.</p>
-</section>
-
-<section class="panel">
-<h3><em>02</em> انتخاب بازی</h3>
-<div class="games" id="gameList">
-<button class="game" onclick="choose('slot')"><span class="ico">🎰</span><strong>اسلات ماشین</strong><small>نمادها و احتمال برد</small></button>
-<button class="game" onclick="choose('plinko')"><span class="ico">🔵</span><strong>پلینکو</strong><small>ردیف و خانه‌های پایانی</small></button>
-<button class="game" onclick="choose('lottery')"><span class="ico">🎟️</span><strong>لاتاری نمایشی</strong><small>قرعه‌کشی مرحله‌ای</small></button>
-<button class="game" onclick="choose('wheel')"><span class="ico">🎡</span><strong>گردونه شانس</strong><small>بخش‌های اختصاصی</small></button>
-<button class="game" onclick="choose('cards')"><span class="ico">🃏</span><strong>کارت شانس</strong><small>کارت‌های مخفی</small></button>
-<button class="game" onclick="choose('scratch')"><span class="ico">🎫</span><strong>کارت خراشیدنی</strong><small>نتیجه پشت کارت</small></button>
-<button class="game" onclick="choose('mystery')"><span class="ico">🎁</span><strong>جعبه اسرارآمیز</strong><small>محتوای جعبه‌ها</small></button>
-<button class="game" onclick="choose('dice')"><span class="ico">🎲</span><strong>نبرد تاس</strong><small>تاس و شرط پیروزی</small></button>
-<button class="game" onclick="choose('doors')"><span class="ico">🚪</span><strong>سه در مخفی</strong><small>درهای قابل تنظیم</small></button>
-<button class="game" onclick="choose('treasure')"><span class="ico">🗺️</span><strong>شکار گنج</strong><small>خانه‌های پنهان</small></button>
-<button class="game" onclick="choose('number')"><span class="ico">🔢</span><strong>عدد مخفی</strong><small>حدس عدد و فرصت‌ها</small></button>
-</div>
-</section>
-
-<section class="panel hidden" id="customPanel">
-<h3><em>03</em> تنظیمات اختصاصی بازی</h3>
-<div id="customArea"></div>
-</section>
-
-<section class="panel hidden" id="playPanel">
-<div class="gamearea" id="playArea"></div>
-</section>
-
-<section class="panel">
-<h3><em>04</em> تاریخچه و آمار</h3>
-<div class="row"><div class="tag">برد امیر: <b id="h0">۰</b></div><div class="tag">برد سمیرا: <b id="h1">۰</b></div></div>
-<div id="history" style="margin:10px 0"><p class="muted">هنوز مسابقه‌ای ثبت نشده است.</p></div>
-<div class="row"><button class="btn cyan" onclick="exportData()">خروجی تاریخچه</button><button class="btn red" onclick="clearData()">پاک‌کردن تاریخچه</button></div>
-</section>
-
-<section class="panel">
-<h3><em>05</em> تنظیمات سیستم</h3>
-<div class="row">
-<div><label>افکت صوتی</label><select id="sound" onchange="saveSettings()"><option value="on">روشن</option><option value="off">خاموش</option></select></div>
-<div><label>شدت صدا</label><select id="volume" onchange="saveSettings()"><option value=".25">کم</option><option value=".6">متوسط</option><option value="1">زیاد</option></select></div>
-</div>
-<button class="btn dark" style="width:100%;margin-top:10px" onclick="switchTurn()">تغییر نوبت دستی</button>
-</section>
-</div>
-<footer>LUCKY WORLD · NEON ELITE · MADE FOR AMIR & SAMIRA</footer>
 
 <script>
 const $=id=>document.getElementById(id);
-const titles={
-slot:'اسلات ماشین',plinko:'پلینکو',lottery:'لاتاری نمایشی',wheel:'گردونه شانس',
-cards:'کارت شانس',scratch:'کارت خراشیدنی',mystery:'جعبه اسرارآمیز',
-dice:'نبرد تاس',doors:'سه در مخفی',treasure:'شکار گنج',number:'عدد مخفی'
-};
-const palette=['#ff29c6','#00eaff','#9d4dff','#b7ff00','#ffe45c','#ff704d','#6d5cff','#19c5a5'];
-const makeItems=(names)=>names.map((name,i)=>({name,weight:1,color:palette[i%palette.length]}));
-const defaults={
-slot:{symbols:makeItems(['🍒','🍋','💎','⭐','7️⃣','🍀']),reels:3,winChance:50},
-plinko:{rows:8,bins:7,items:makeItems(['خانه ۱','خانه ۲','خانه ۳','خانه ۴','خانه ۵','خانه ۶','خانه ۷'])},
-lottery:{items:makeItems(['جایزه بزرگ','جایزه کوچک','شانس دوباره','پوچ'])},
-wheel:{items:makeItems(['شام دونفره','انتخاب فیلم','هدیه ویژه','پوچ','یک سورپرایز'])},
-cards:{items:makeItems(['جایزه بزرگ','شانس دوباره','هدیه کوچک','پوچ','جایزه ویژه','پوچ','انتخاب آهنگ','یک سورپرایز'])},
-scratch:{items:makeItems(['جایزه ویژه','شانس دوباره','هدیه کوچک','پوچ','یک سورپرایز'])},
-mystery:{items:makeItems(['جایزه بزرگ','هدیه کوچک','پوچ','شانس دوباره','سورپرایز'])},
-dice:{sides:6,diceCount:2,target:8,rule:'greater'},
-doors:{items:makeItems(['جایزه بزرگ','هدیه کوچک','پوچ','شانس دوباره','سورپرایز','پوچ'])},
-treasure:{size:5,tries:3,treasures:4,items:makeItems(['گنج طلایی','گنج کوچک','جایزه ویژه','پوچ'])},
-number:{min:1,max:20,attempts:5,secret:0}
-};
-let active=0,selected='',prize=null,ready=false,busy=false;
-let wins=[0,0],history=[],settings={sound:'on',volume:'.6'};
-let config=JSON.parse(JSON.stringify(defaults));
+const names=['امیر','سمیرا'];
 
-function normalizeConfig(saved){
- if(!saved)return;
- Object.keys(defaults).forEach(id=>{
-  if(!saved[id])return;
-  let old=saved[id],base=JSON.parse(JSON.stringify(defaults[id]));
-  if(Array.isArray(old.items)){
-   base.items=old.items.map((x,i)=>typeof x==='string'?{name:x,weight:1,color:palette[i%palette.length]}:{name:x.name||'گزینه',weight:Number(x.weight)||1,color:x.color||palette[i%palette.length]});
-  }else if(typeof old.items==='string'){
-   base.items=old.items.split('\n').filter(Boolean).map((line,i)=>{
-    let p=line.split('|');return {name:p[0].trim(),weight:Math.max(1,Number(p[1])||1),color:palette[i%palette.length]};
+const ticketTypes=[
+ {id:'plastic',name:'پلاستیکی',price:2000,prize:10000,chance:20,color:'#c8d3df'},
+ {id:'silver',name:'نقره‌ای',price:5000,prize:30000,chance:15,color:'#aab8cf'},
+ {id:'gold',name:'طلایی',price:10000,prize:100000,chance:10,color:'#ffe45c'},
+ {id:'special',name:'ویژه',price:25000,prize:500000,chance:5,color:'#ff2bd6'}
+];
+
+const gameDefs=[
+ ['slot','🎰','اسلات ماشین','سه نماد را کنار هم قرار بده'],
+ ['plinko','🔻','پلینکو','مسیر سقوط توپ'],
+ ['lottery','🎫','لاتاری نمایشی','قرعه‌کشی چرخشی'],
+ ['wheel','🎡','گردونه شانس','گردونه نئونی'],
+ ['cards','🃏','کارت شانس','یک کارت انتخاب کن'],
+ ['scratch','🎟️','کارت خراشیدنی','خانه‌های پنهان'],
+ ['box','🎁','جعبه اسرارآمیز','یکی از جعبه‌ها'],
+ ['dice','🎲','نبرد تاس','رقابت عددی'],
+ ['doors','🚪','سه در مخفی','یک در را باز کن'],
+ ['treasure','💎','شکار گنج','گنج را پیدا کن'],
+ ['number','🔢','عدد مخفی','عدد را حدس بزن']
+];
+
+let walletView=0,activeGame=null;
+let block={board:[],score:0,pieces:[],selected:-1,player:0};
+
+function fresh(){
+ return {
+  wallets:[0,1].map(()=>({
+   balance:200000,
+   free:{plastic:1,silver:1,gold:1,special:1},
+   prizes:[],tickets:[]
+  })),
+  history:[],
+  wins:[0,0],
+  turn:0,
+  blockStats:[
+   {best:0,total:0,paid:[]},
+   {best:0,total:0,paid:[]}
+  ]
+ };
+}
+
+function load(){
+ try{
+  let x=JSON.parse(localStorage.getItem('luckyWorldNeon'));
+  if(x&&x.wallets?.length===2&&x.wallets.every(w=>typeof w.balance==='number'))return x;
+ }catch(e){}
+ return fresh();
+}
+
+let data=load();
+
+function save(){
+ localStorage.setItem('luckyWorldNeon',JSON.stringify(data));
+ renderTop();
+}
+
+function fmt(n){return Math.floor(n||0).toLocaleString('fa-IR')}
+
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function renderTop(){
+ [0,1].forEach(i=>{
+  $('bal'+i).textContent=fmt(data.wallets[i].balance);
+  $('free'+i).textContent=fmt(
+   Object.values(data.wallets[i].free).reduce((a,b)=>a+b,0)
+  )+' بلیت رایگان';
+ });
+}
+
+function show(id){
+ document.querySelectorAll('main').forEach(x=>x.classList.add('hidden'));
+ $(id).classList.remove('hidden');
+ if(id==='wallet')renderWallet();
+ if(id==='store')renderStore();
+ if(id==='jackpot')renderJackpot();
+ if(id==='history')renderHistory();
+ window.scrollTo(0,0);
+}
+
+function renderGames(){
+ $('games').innerHTML=gameDefs.map(g=>
+  `<div class="game" onclick="openGame('${g[0]}')">
+   <b>${g[1]} ${g[2]}</b><span>${g[3]}</span>
+  </div>`
+ ).join('')+`
+ <div class="game" onclick="show('block')">
+  <b>🧩 NEON BLOCK PUZZLE</b>
+  <span>بازی مهارتی و دریافت پاداش رکورد</span>
+ </div>`;
+}
+
+function renderWallet(){
+ let w=data.wallets[walletView];
+ let totals={
+  money:w.prizes.filter(p=>p.kind==='money').reduce((s,p)=>s+p.amount,0),
+  received:w.prizes.filter(p=>p.received).length,
+  pending:w.prizes.filter(p=>!p.received).length
+ };
+ $('walletContent').innerHTML=`
+ <h3 style="margin-top:14px">${names[walletView]}</h3>
+ <div class="big">${fmt(w.balance)} تومان</div>
+ <div class="grid">
+  <div class="ticket">جوایز پولی ثبت‌شده<br><b>${fmt(totals.money)} تومان</b></div>
+  <div class="ticket">دریافت‌شده<br><b>${fmt(totals.received)}</b></div>
+  <div class="ticket">دریافت‌نشده<br><b>${fmt(totals.pending)}</b></div>
+ </div>
+ <h3>موجودی بلیت رایگان</h3>
+ ${ticketTypes.map(t=>`
+  <div class="history">${t.name}: ${fmt(w.free[t.id]||0)} عدد</div>
+ `).join('')}
+ <h3 style="margin-top:12px">جوایز و دریافتی‌ها</h3>
+ ${w.prizes.slice().reverse().map((p,i)=>`
+  <div class="history">
+   ${esc(p.title)} — ${p.kind==='money'?fmt(p.amount)+' تومان':esc(p.detail||'')}
+   <br><span class="small">${p.received?'دریافت شده':'هنوز دریافت نشده'} · ${esc(p.date)}</span>
+   <button class="btn ${p.received?'':'green'}" onclick="togglePrize(${walletView},${w.prizes.length-1-i})">
+    ${p.received?'ثبت به‌عنوان دریافت‌نشده':'ثبت دریافت'}
+   </button>
+  </div>
+ `).join('')||'<p class="small">هنوز جایزه‌ای ثبت نشده است.</p>'}`;
+}
+
+function renderStore(){
+ $('storeList').innerHTML=ticketTypes.map(t=>`
+  <div class="ticket">
+   <div class="row between">
+    <h3 style="color:${t.color}">🎟️ بلیت ${t.name}</h3>
+    <span class="tag">${t.chance}٪ شانس برد</span>
+   </div>
+   <div>جایزه ثابت: <b class="price">${fmt(t.prize)} تومان</b></div>
+   <div class="small">قیمت خرید: ${fmt(t.price)} تومان</div>
+   <button class="btn pink" onclick="buyTicket('${t.id}')">خرید برای حساب انتخابی</button>
+  </div>
+ `).join('');
+}
+
+function renderJackpot(){
+ let w=data.wallets[walletView];
+ $('jackpotContent').innerHTML=`
+  <label>حساب شرکت‌کننده</label>
+  <select onchange="walletView=+this.value;renderJackpot()">
+   <option value="0" ${walletView===0?'selected':''}>امیر</option>
+   <option value="1" ${walletView===1?'selected':''}>سمیرا</option>
+  </select>
+  <div class="big">${fmt(w.balance)} تومان</div>
+  ${ticketTypes.map(t=>`
+   <div class="ticket">
+    <h3>${t.name} · جایزه ${fmt(t.prize)} تومان</h3>
+    <p class="small">بلیت رایگان موجود: ${fmt(w.free[t.id]||0)} · شانس برد: ${t.chance}٪</p>
+    <button class="btn purple" onclick="buyTicket('${t.id}')">استفاده از بلیت / خرید</button>
+   </div>
+  `).join('')}`;
+}
+
+function togglePrize(i,j){
+ let p=data.wallets[i].prizes[j];
+ p.received=!p.received;
+ save();
+ renderWallet();
+}
+
+function buyTicket(id){
+ let i=walletView;
+ let t=ticketTypes.find(x=>x.id===id);
+ let w=data.wallets[i];
+ let free=(w.free[id]||0)>0;
+ let cost=free?0:t.price;
+
+ if(!free&&w.balance<t.price){
+  alert('موجودی این حساب کافی نیست.');
+  return;
+ }
+
+ if(!confirm(
+  `${names[i]}، ${free?'یک بلیت رایگان':'یک بلیت با قیمت '+fmt(t.price)+' تومان'} استفاده شود؟\nجایزه احتمالی: ${fmt(t.prize)} تومان`
+ ))return;
+
+ if(free)w.free[id]--;
+ else w.balance-=t.price;
+
+ let num='LW-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(Math.random()*900+100);
+ let win=Math.random()*100<t.chance;
+
+ if(win){
+  w.balance+=t.prize;
+  w.prizes.push({
+   kind:'money',amount:t.prize,
+   title:'جایزه بخت‌آزمایی '+t.name,
+   received:true,date:new Date().toLocaleString('fa-IR')
+  });
+ }
+
+ let rec={
+  number:num,type:t.name,cost,
+  prize:win?t.prize:0,win,
+  date:new Date().toLocaleString('fa-IR')
+ };
+
+ w.tickets.push(rec);
+ data.history.push({
+  text:`${names[i]} · بلیت ${t.name} · ${win?'برنده':'بدون برد'} · ${num}`,
+  date:rec.date
+ });
+
+ save();
+ renderJackpot();
+ renderStore();
+ show('jackpot');
+
+ $('modalTitle').textContent='نتیجه قرعه‌کشی';
+ $('modalBody').innerHTML=`
+  <div class="big" id="drawText">در حال قرعه‌کشی...</div>
+  <div class="ticket" style="text-align:center">
+   شماره بلیت<br><b>${num}</b>
+  </div>`;
+ $('modal').classList.remove('hidden');
+
+ let n=0,el=$('drawText');
+ let timer=setInterval(()=>{
+  if(!el.isConnected){clearInterval(timer);return}
+  el.textContent=['● ○ ●','○ ● ○','● ● ○','○ ○ ●'][n++%4];
+  if(n>18){
+   clearInterval(timer);
+   el.innerHTML=win
+    ?`<span style="color:var(--green)">🎉 برنده شدی!<br>${fmt(t.prize)} تومان به حساب ${names[i]} اضافه شد.</span>`
+    :'این بار برنده نشدی؛ دفعه بعد شانس خودت را امتحان کن.';
+  }
+ },110);
+}
+
+function openGame(id){
+ activeGame=id;
+ let g=gameDefs.find(x=>x[0]===id);
+ $('modalTitle').textContent=g[1]+' '+g[2];
+ $('modalBody').innerHTML=`
+  <label>بازیکن این دور</label>
+  <select id="gamePlayer">
+   <option value="${data.turn}">${names[data.turn]} (نوبت فعلی)</option>
+   <option value="${1-data.turn}">${names[1-data.turn]}</option>
+  </select>
+  <label>عنوان جایزه</label>
+  <input id="prizeTitle" placeholder="مثلاً شام دونفره یا جایزه نقدی">
+  <label>نوع جایزه</label>
+  <select id="prizeKind">
+   <option value="money">پول مجازی (تومان)</option>
+   <option value="love">محبت و احساسی</option>
+   <option value="food">خوراکی</option>
+   <option value="other">سایر</option>
+  </select>
+  <label>مبلغ یا تعداد</label>
+  <input id="prizeValue" placeholder="مثلاً ۵۰۰۰۰ یا ۳ عدد">
+  <label>جزئیات (برای هدیه)</label>
+  <input id="prizeDetail" placeholder="توضیحات جایزه">
+  <button class="btn pink" onclick="startChance('${id}')">شروع بازی</button>
+  <div id="gameArea"></div>`;
+ $('modal').classList.remove('hidden');
+}
+
+function closeModal(){$('modal').classList.add('hidden')}
+
+function startChance(id){
+ let player=+$('gamePlayer').value;
+ let title=$('prizeTitle').value.trim()||'جایزه توافقی';
+ let kind=$('prizeKind').value;
+ let value=$('prizeValue').value.trim();
+ let detail=$('prizeDetail').value.trim();
+
+ $('gameArea').innerHTML=`
+  <div class="ticket">
+   <div class="small">بازیکن: ${names[player]}</div>
+   <h3>${gameDefs.find(g=>g[0]===id)[2]}</h3>
+   <p>جایزه: ${esc(title)} ${esc(value)}</p>
+   <div id="playPrompt" class="big">آماده‌ای؟</div>
+   <div class="row" style="justify-content:center">
+    <button class="btn green" onclick="resolveChance(${player},'${id}',${JSON.stringify(title)},'${kind}',${JSON.stringify(value)},${JSON.stringify(detail)})">اجرای بازی و تعیین نتیجه</button>
+   </div>
+  </div>`;
+}
+
+function resolveChance(player,id,title,kind,value,detail){
+ let win=Math.random()<.5;
+ let winner=win?player:1-player;
+ let w=data.wallets[winner];
+ let amount=Number(String(value).replace(/[^\d]/g,''));
+
+ if(win){
+  if(kind==='money'&&amount>0){
+   w.balance+=amount;
+   w.prizes.push({
+    kind:'money',amount,title,
+    received:true,date:new Date().toLocaleString('fa-IR')
+   });
+  }else{
+   w.prizes.push({
+    kind,title,
+    detail:(value+' '+detail).trim(),
+    received:false,date:new Date().toLocaleString('fa-IR')
    });
   }
-  if(Array.isArray(old.symbols))base.symbols=old.symbols;
-  else if(typeof old.symbols==='string')base.symbols=old.symbols.split(',').map((x,i)=>({name:x.trim(),weight:1,color:palette[i%palette.length]})).filter(x=>x.name);
-  Object.keys(base).forEach(k=>{if(k!=='items'&&k!=='symbols'&&old[k]!==undefined)base[k]=old[k]});
-  config[id]=base;
- });
+  data.wins[winner]++;
+ }
+
+ let line=`${names[winner]} در ${gameDefs.find(g=>g[0]===id)[2]} ${win?'برنده شد':'نتیجه را واگذار کرد'}؛ جایزه: ${title} ${value}`;
+ data.history.push({text:line,date:new Date().toLocaleString('fa-IR')});
+ data.turn=1-data.turn;
+ save();
+
+ $('playPrompt').innerHTML=win
+  ?`🏆 <span style="color:var(--green)">${names[player]} برنده شد!</span>`
+  :`${names[1-player]} برنده شد!`;
+
+ $('playPrompt').parentElement.insertAdjacentHTML('beforeend',`
+  <p class="small">${esc(line)}</p>
+  <button class="btn" onclick="closeModal();show('home')">بازگشت به بازی‌ها</button>
+ `);
 }
-try{
- const s=JSON.parse(localStorage.getItem('luckyElite')||'{}');
- active=s.active||0;wins=s.wins||[0,0];history=s.history||[];settings=s.settings||settings;
- normalizeConfig(s.config);
-}catch(e){}
-function save(){
- try{localStorage.setItem('luckyElite',JSON.stringify({active,wins,history,settings,config}))}
- catch(e){alert('فضای ذخیره‌سازی مرورگر پر شده است.')}
+
+function renderHistory(){
+ $('historyList').innerHTML=data.history.slice().reverse().map(h=>`
+  <div class="history">
+   ${esc(h.text)}<br><span class="small">${esc(h.date)}</span>
+  </div>
+ `).join('')||'<p class="small">هنوز سابقه‌ای ثبت نشده است.</p>';
 }
-function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function sound(freq=500,dur=.12){
- if(settings.sound==='off')return;
- try{
-  let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();
-  o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.value=Number(settings.volume)*.12;
-  o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.stop(c.currentTime+dur);
- }catch(e){}
+
+function clearHistory(){
+ if(confirm('فقط تاریخچه پاک شود؟ موجودی و کیف پول‌ها باقی می‌مانند.')){
+  data.history=[];
+  save();
+  renderHistory();
+ }
 }
-function saveSettings(){settings.sound=$('sound').value;settings.volume=$('volume').value;save()}
-function render(){
- $('turn').textContent=active?'سمیرا':'امیر';
- $('p0').classList.toggle('active',active===0);$('p1').classList.toggle('active',active===1);
- $('s0').textContent=fa(wins[0]);$('s1').textContent=fa(wins[1]);
- $('h0').textContent=fa(wins[0]);$('h1').textContent=fa(wins[1]);
- $('sound').value=settings.sound;$('volume').value=settings.volume;
- $('history').innerHTML=history.length?history.slice().reverse().map(x=>`<div class="historyitem">🏆 <b>${esc(x.winner)}</b> · ${esc(x.game)}<br>🎁 ${esc(x.prize)}<br><span class="muted">${esc(x.date)}</span></div>`).join(''):'<p class="muted">هنوز مسابقه‌ای ثبت نشده است.</p>';
+
+function resetAll(){
+ if(confirm('همه اطلاعات این نسخه پاک و حساب‌ها با موجودی شروع بازسازی شوند؟')){
+  localStorage.removeItem('luckyWorldNeon');
+  data=fresh();
+  save();
+  startBlock();
+  show('home');
+ }
 }
-function choose(id){
- selected=id;ready=false;busy=false;
- document.querySelectorAll('.game').forEach(b=>b.classList.remove('active'));
- [...document.querySelectorAll('.game')].find(b=>b.getAttribute('onclick')===`choose('${id}')`)?.classList.add('active');
- $('gameName').textContent=titles[id];
- $('customPanel').classList.remove('hidden');$('playPanel').classList.add('hidden');
- buildCustom();
- $('customPanel').scrollIntoView({behavior:'smooth',block:'start'});
- $('status').textContent='بازی '+titles[id]+' انتخاب شد. تنظیمات دلخواهت را انجام بده و جایزه مسابقه را تعیین کن.';
+
+/* NEON BLOCK PUZZLE */
+const shapes=[
+ [[1,1,1]],[[1],[1],[1]],[[1,1],[1,1]],
+ [[1,0],[1,1]],[[0,1],[1,1]],
+ [[1,1,1],[0,1,0]],[[1,1,0],[0,1,1]],
+ [[1,1,1],[1,0,0]],[[1],[1],[1],[1]]
+];
+
+function randPieces(){
+ return Array.from({length:3},()=>JSON.parse(JSON.stringify(shapes[Math.floor(Math.random()*shapes.length)])));
 }
-function field(label,id,value,type='number',attrs=''){
- return `<label>${label}</label><input id="${id}" type="${type}" value="${esc(value)}" ${attrs}>`;
+
+function startBlock(){
+ block.player=+$('blockPlayer').value;
+ block.board=Array.from({length:10},()=>Array(10).fill(0));
+ block.score=0;
+ block.pieces=randPieces();
+ block.selected=-1;
+ $('blockMsg').textContent='';
+ renderBlock();
 }
-function optionEditor(key,title){
- let items=config[selected][key]||[];
- let h=`<div class="editor"><div class="editorhead"><span>${title}</span><span>${fa(items.length)} گزینه</span></div>`;
- items.forEach((it,i)=>{
-  h+=`<div class="entry">
-  <input id="${key}name${i}" value="${esc(it.name)}" placeholder="نام گزینه">
-  <input id="${key}weight${i}" type="number" min="0" max="999" value="${Number(it.weight)||1}" title="وزن شانس">
-  <input id="${key}color${i}" class="colorinput" type="color" value="${it.color||palette[i%palette.length]}" title="رنگ گزینه">
-  <button type="button" onclick="removeOption('${key}',${i})">×</button>
+
+function renderBlock(){
+ if(!$('board'))return;
+ let bs=data.blockStats[block.player];
+ $('score').textContent=fmt(block.score);
+ $('best').textContent=fmt(bs.best);
+
+ $('board').innerHTML=block.board.map((r,y)=>
+  r.map((v,x)=>`<div class="cell ${v?'filled':''}" onclick="placeBlock(${y},${x})"></div>`).join('')
+ ).join('');
+
+ $('pieces').innerHTML=block.pieces.map((p,i)=>{
+  if(!p)return `<div class="piece"><span class="small">مصرف شد</span></div>`;
+  return `<div class="piece ${block.selected===i?'selected':''}" onclick="block.selected=${i};renderBlock()">
+   ${p.map(r=>`
+    <div class="mini" style="grid-template-columns:repeat(${p[0].length},14px)">
+     ${r.map(v=>`<i style="opacity:${v?1:0}"></i>`).join('')}
+    </div>`).join('')}
   </div>`;
- });
- h+=`<button class="btn cyan addrow" type="button" onclick="addOption('${key}')">＋ افزودن گزینه جدید</button></div>`;
- return h;
+ }).join('');
 }
-function addOption(key){
- let arr=config[selected][key];arr.push({name:'گزینه جدید',weight:1,color:palette[arr.length%palette.length]});buildCustom();save();
-}
-function removeOption(key,i){
- if(config[selected][key].length<=1){alert('حداقل یک گزینه باید باقی بماند.');return}
- config[selected][key].splice(i,1);buildCustom();save();
-}
-function readOptions(key){
- let old=config[selected][key]||[];
- config[selected][key]=old.map((it,i)=>({
- name:$(`${key}name${i}`).value.trim()||'بدون نام',
- weight:Math.max(0,Number($(`${key}weight${i}`).value)||0),
- color:$(`${key}color${i}`).value||palette[i%palette.length]
- }));
-}
-function buildCustom(){
- let c=config[selected],h='';
- if(['slot','plinko','lottery','wheel','cards','scratch','mystery','doors'].includes(selected)){
-  let key=selected==='slot'?'symbols':selected==='plinko'||selected==='treasure'?'items':'items';
-  let title=selected==='slot'?'نمادهای اسلات':selected==='plinko'?'خانه‌های پایانی پلینکو':selected==='lottery'?'جایزه‌های لاتاری':selected==='wheel'?'بخش‌های گردونه':selected==='cards'?'محتوای کارت‌ها':selected==='scratch'?'نتیجه کارت‌های خراشیدنی':selected==='mystery'?'محتوای جعبه‌ها':'محتوای درهای مخفی';
-  h+=optionEditor(key,title);
- }
- if(selected==='slot'){
-  h+=`<div class="row"><div><label>تعداد ریل‌ها</label><select id="reels">${[3,4,5].map(n=>`<option value="${n}" ${c.reels==n?'selected':''}>${fa(n)}</option>`).join('')}</select></div><div>${field('احتمال برد درصدی','chance',c.winChance)}</div></div>`;
-  h+='<p class="muted">نماد هر ریل از فهرست بالا انتخاب می‌شود. احتمال برد را خودت تعیین کن.</p>';
- }
- if(selected==='plinko'){
-  h+=`<div class="row"><div><label>تعداد ردیف‌ها</label><select id="rows">${[5,6,7,8,9,10,11,12].map(n=>`<option ${c.rows==n?'selected':''}>${n}</option>`).join('')}</select></div><div><label>تعداد خانه‌ها</label><select id="bins">${[3,5,7,9,11].map(n=>`<option ${c.bins==n?'selected':''}>${n}</option>`).join('')}</select></div></div>`;
- }
- if(selected==='dice'){
-  h+=`<div class="row"><div><label>تعداد تاس</label><select id="diceCount">${[1,2,3,4].map(n=>`<option ${c.diceCount==n?'selected':''}>${n}</option>`).join('')}</select></div><div><label>تعداد وجه هر تاس</label><select id="sides">${[4,6,8,10,12,20].map(n=>`<option ${c.sides==n?'selected':''}>${n}</option>`).join('')}</select></div></div>
-  ${field('حداقل مجموع برای برد','target',c.target)}
-  <label>قانون برد</label><select id="rule"><option value="greater" ${c.rule==='greater'?'selected':''}>مجموع مساوی یا بیشتر از حد تعیین‌شده</option><option value="less" ${c.rule==='less'?'selected':''}>مجموع مساوی یا کمتر از حد تعیین‌شده</option></select>`;
- }
- if(selected==='treasure'){
-  h+=`<div class="row"><div><label>ابعاد صفحه</label><select id="size">${[3,4,5,6].map(n=>`<option ${c.size==n?'selected':''}>${n}</option>`).join('')}</select></div><div>${field('تعداد انتخاب‌ها','tries',c.tries)}</div></div>
-  ${field('تعداد گنج‌های پنهان','treasures',c.treasures)}
-  <p class="muted">هر خانه یک جایگاه مستقل دارد. تعداد گنج‌ها و دفعات انتخاب را تغییر بده.</p>`;
- }
- if(selected==='number'){
-  h+=`<div class="row"><div>${field('حداقل عدد','min',c.min)}</div><div>${field('حداکثر عدد','max',c.max)}</div></div>${field('تعداد فرصت حدس','attempts',c.attempts)}
-  <p class="muted">بازیکن باید عدد مخفی را در فرصت‌های تعیین‌شده حدس بزند.</p>`;
- }
- if(selected==='doors'){
-  h+='<p class="muted">تعداد درها با تعداد گزینه‌هایی که تعریف کرده‌ای تعیین می‌شود.</p>';
- }
- if(selected==='mystery'){
-  h+='<p class="muted">هر جعبه یک محتوای مستقل دارد. نام، رنگ و وزن انتخاب هر جعبه را تغییر بده.</p>';
- }
- if(selected==='cards'||selected==='scratch'){
-  h+='<p class="muted">هر کارت از یک گزینه جداگانه ساخته می‌شود. گزینه‌های تکراری هم مجاز هستند.</p>';
- }
- h+=`<div class="row" style="margin-top:12px"><button class="btn cyan" onclick="saveCustom()">ذخیره تنظیمات بازی</button><button class="btn dark" onclick="restoreCustom()">بازگشت به تنظیمات اولیه</button></div>`;
- $('customArea').innerHTML=h;
-}
-function saveCustom(){
- let c=config[selected];
- if(['slot','plinko','lottery','wheel','cards','scratch','mystery','doors'].includes(selected)){
-  readOptions(selected==='slot'?'symbols':'items');
- }
- if(selected==='slot'){c.reels=Number($('reels').value);c.winChance=Math.max(0,Math.min(100,Number($('chance').value)||0))}
- if(selected==='plinko'){c.rows=Number($('rows').value);c.bins=Number($('bins').value)}
- if(selected==='dice'){c.diceCount=Number($('diceCount').value);c.sides=Number($('sides').value);c.target=Number($('target').value);c.rule=$('rule').value}
- if(selected==='treasure'){c.size=Number($('size').value);c.tries=Math.max(1,Number($('tries').value)||1);c.treasures=Math.max(1,Math.min(c.size*c.size,Number($('treasures').value)||1))}
- if(selected==='number'){c.min=Number($('min').value);c.max=Math.max(c.min+1,Number($('max').value)||c.min+1);c.attempts=Math.max(1,Number($('attempts').value)||1)}
- save();$('status').textContent='تنظیمات '+titles[selected]+' ذخیره شد. حالا جایزه مسابقه را تعیین کن.';sound(650);
-}
-function restoreCustom(){
- config[selected]=JSON.parse(JSON.stringify(defaults[selected]));save();buildCustom();
-}
-function startMatch(){
- if(!selected){alert('ابتدا یک بازی انتخاب کن.');return}
- let value=$('prizeValue').value.trim();
- if(!value){alert('مبلغ یا توضیحات جایزه را وارد کن.');return}
- saveCustom();
- prize={title:$('prizeTitle').value.trim()||'جایزه مسابقه',value,type:$('prizeType').value};
- ready=true;busy=false;
- $('status').innerHTML='🎁 جایزه: <b class="neon">'+esc(prize.title)+'</b> · '+esc(value)+'<br>نوبت: <b>'+(active?'سمیرا':'امیر')+'</b>';
- launch();sound(750);$('playPanel').scrollIntoView({behavior:'smooth'});
-}
-function isLoser(text){
- return /پوچ|باخت|هیچ|خالی|بدون جایزه|از دست رفت/i.test(String(text));
-}
-function finish(detail,won=true){
- if(!ready||!busy)return;
- ready=false;busy=false;
- let winner=won?active:1-active;
- wins[winner]++;
- history.push({winner:winner?'سمیرا':'امیر',game:titles[selected],prize:prize.title+' — '+prize.value,date:new Date().toLocaleString('fa-IR'),detail});
- active=1-active;save();render();
- $('status').innerHTML='🏆 برنده: <b class="neon">'+(winner?'سمیرا':'امیر')+'</b><br>🎁 '+esc(prize.title)+' · '+esc(prize.value);
- $('playArea').insertAdjacentHTML('beforeend',`<div class="result">✨ <b class="neon">${winner?'سمیرا':'امیر'} برنده شد!</b><br>${esc(detail||'نتیجه مسابقه مشخص شد')}<br>جایزه: ${esc(prize.value)}</div><button class="btn pink" onclick="newRound()">مسابقه بعدی</button>`);
- sound(880,.3);
-}
-function resultOption(item,detail){
- let won=!isLoser(item.name);
- finish(detail||('نتیجه: '+item.name),won);
-}
-function weighted(items){
- let valid=items.filter(x=>Number(x.weight)>0);
- if(!valid.length)return items[Math.floor(Math.random()*items.length)];
- let total=valid.reduce((s,x)=>s+Number(x.weight),0),r=Math.random()*total;
- for(let x of valid){r-=Number(x.weight);if(r<=0)return x}
- return valid[valid.length-1];
-}
-function newRound(){
- selected='';ready=false;busy=false;
- $('playPanel').classList.add('hidden');$('customPanel').classList.add('hidden');
- $('gameName').textContent='انتخاب نشده';
- $('status').textContent='نوبت '+(active?'سمیرا':'امیر')+' است. بازی بعدی را انتخاب کن و جایزه تازه‌ای تعیین کن.';
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function switchTurn(){active=1-active;save();render();$('status').textContent='نوبت به '+(active?'سمیرا':'امیر')+' رسید.'}
-function launch(){
- $('playPanel').classList.remove('hidden');
- let a=$('playArea');a.innerHTML='<h2>'+titles[selected]+'</h2>';
- if(selected==='slot')slotGame(a);
- if(selected==='plinko')plinkoGame(a);
- if(selected==='lottery')lotteryGame(a);
- if(selected==='wheel')wheelGame(a);
- if(selected==='cards')cardsGame(a);
- if(selected==='scratch')scratchGame(a);
- if(selected==='mystery')mysteryGame(a);
- if(selected==='dice')diceGame(a);
- if(selected==='doors')doorsGame(a);
- if(selected==='treasure')treasureGame(a);
- if(selected==='number')numberGame(a);
-}
-function slotGame(a){
- let c=config.slot,syms=c.symbols.filter(x=>x.name);
- a.innerHTML+=`<p class="hint">نمادها و تعداد ریل‌ها طبق تنظیمات تو ساخته شده‌اند.</p><div class="slot">${Array.from({length:c.reels},(_,i)=>`<div class="reel" id="reel${i}">?</div>`).join('')}</div><button class="btn pink" id="spin">چرخاندن اسلات</button><div class="result" id="slotResult">آماده‌ای؟</div>`;
- $('spin').onclick=()=>{
- if(!ready||busy)return;busy=true;$('spin').disabled=true;
- let i=0,t=setInterval(()=>{
-  for(let j=0;j<c.reels;j++)$('reel'+j).textContent=weighted(syms).name;
-  sound(300+i*30,.04);i++;
-  if(i>15){
-   clearInterval(t);
-   let arr=Array.from({length:c.reels},()=>weighted(syms).name);
-   arr.forEach((v,j)=>$('reel'+j).textContent=v);
-   let win=Math.random()*100<c.winChance;
-   $('slotResult').textContent=arr.join('  ')+(win?' — ترکیب برنده!':' — این بار شانس با حریف بود.');
-   finish('نمادها: '+arr.join(' ')+' | '+(win?'برد':'باخت'),win);
+
+function canPlace(p,y,x){
+ for(let a=0;a<p.length;a++){
+  for(let b=0;b<p[a].length;b++){
+   if(p[a][b]&&(y+a>=10||x+b>=10||block.board[y+a][x+b]))return false;
   }
- },90);
- };
-}
-function plinkoGame(a){
- let c=config.plinko,n=c.bins,items=c.items;
- a.innerHTML+=`<p class="hint">توپ نورانی از مسیر تصادفی عبور می‌کند و وارد یکی از خانه‌ها می‌شود.</p><canvas id="plinko" width="390" height="350" style="width:100%;max-width:390px;height:350px;background:#090916;border:1px solid #47315f;border-radius:12px"></canvas><div class="result" id="plinkoResult">توپ را رها کن.</div><button class="btn pink" id="drop">رها کردن توپ نورانی</button>`;
- let cv=$('plinko'),ctx=cv.getContext('2d'),pegs=[];
- for(let r=0;r<c.rows;r++)for(let j=0;j<=r;j++)pegs.push({x:195+(j-r/2)*Math.min(34,260/c.rows),y:25+r*(290/c.rows)});
- function draw(ball){
-  ctx.clearRect(0,0,390,350);ctx.fillStyle='#00eaff';
-  pegs.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill()});
-  if(ball){ctx.fillStyle='#ffe45c';ctx.shadowColor='#ffe45c';ctx.shadowBlur=15;ctx.beginPath();ctx.arc(ball.x,ball.y,9,0,7);ctx.fill();ctx.shadowBlur=0}
  }
- draw();
- $('drop').onclick=()=>{
-  if(!ready||busy)return;busy=true;$('drop').disabled=true;
-  let x=195,y=8,step=0,t=setInterval(()=>{
-   x+=(Math.random()>.5?1:-1)*Math.max(7,180/c.rows);
-   x=Math.max(18,Math.min(372,x));y+=350/(c.rows+1);draw({x,y});sound(400+step*8,.035);step++;
-   if(step>c.rows){
-    clearInterval(t);
-    let ix=Math.max(0,Math.min(n-1,Math.round((x-20)/350*(n-1))));
-    let item=items[ix%items.length];
-    $('plinkoResult').textContent='توپ وارد خانه '+fa(ix+1)+' شد: '+item.name;
-    finish('خانه '+fa(ix+1)+' — '+item.name,!isLoser(item.name));
-   }
-  },180);
- };
+ return true;
 }
-function lotteryGame(a){
- let items=config.lottery.items.filter(x=>x.name);
- a.innerHTML+=`<p class="hint">قرعه‌کشی را تماشا کن؛ گزینه‌ها با سرعت از مقابل نشانگر عبور می‌کنند و به‌تدریج متوقف می‌شوند.</p>
- <div class="lottery-pointer">▼ نشانگر انتخاب ▼</div><div class="lottery-stage"><div class="lottery-window" id="lotWindow">آماده قرعه‌کشی</div></div>
- <button class="btn pink" id="draw">شروع قرعه‌کشی بزرگ</button><div class="result" id="lotResult">هنوز قرعه‌کشی شروع نشده است.</div>`;
- $('draw').onclick=()=>{
-  if(!ready||busy)return;if(!items.length){alert('گزینه‌ای تعریف نشده است');return}
-  busy=true;$('draw').disabled=true;
-  let chosen=weighted(items),ticks=0,total=38,interval=55;
-  function tick(){
-   let item=items[Math.floor(Math.random()*items.length)];
-   $('lotWindow').textContent=item.name;
-   sound(240+Math.min(ticks*10,450),.035);
-   ticks++;
-   if(ticks>=total){
-    $('lotWindow').textContent=chosen.name;
-    $('lotWindow').style.transform='scale(1.12)';
-    $('lotResult').innerHTML='🎉 نتیجه نهایی: <b class="neon">'+esc(chosen.name)+'</b>';
-    sound(900,.3);
-    setTimeout(()=>finish('قرعه‌کشی روی گزینه «'+chosen.name+'» متوقف شد.',!isLoser(chosen.name)),700);
-    return;
-   }
-   interval=ticks<20?55:ticks<29?95:ticks<34?160:ticks<37?260:400;
-   setTimeout(tick,interval);
+
+function placeBlock(y,x){
+ let i=block.selected;
+ if(i<0||!block.pieces[i]){
+  $('blockMsg').textContent='ابتدا یک قطعه را انتخاب کن.';
+  return;
+ }
+
+ let p=block.pieces[i];
+ if(!canPlace(p,y,x)){
+  $('blockMsg').textContent='این قطعه در این محل جا نمی‌شود.';
+  return;
+ }
+
+ for(let a=0;a<p.length;a++)
+  for(let b=0;b<p[a].length;b++)
+   if(p[a][b])block.board[y+a][x+b]=1;
+
+ let cleared=0,rows=[];
+ for(let a=0;a<10;a++)
+  if(block.board[a].every(Boolean))rows.push(a);
+
+ rows.forEach(a=>{block.board[a].fill(0);cleared++});
+
+ for(let x2=0;x2<10;x2++){
+  if(block.board.every(r=>r[x2])){
+   for(let y2=0;y2<10;y2++)block.board[y2][x2]=0;
+   cleared++;
   }
-  tick();
- };
-}
-function wheelGame(a){
- let items=config.wheel.items.filter(x=>x.name);
- if(!items.length)items=[{name:'جایزه',weight:1,color:'#ff29c6'}];
- let total=items.reduce((s,x)=>s+Math.max(0,x.weight),0)||items.length,acc=0;
- let stops=items.map((x,i)=>{let angle=(Math.max(0,x.weight)||1)/total*360,start=acc;acc+=angle;return {...x,start,angle}});
- let gradient='conic-gradient('+stops.map(s=>`${s.color} ${s.start}deg ${s.start+s.angle}deg`).join(',')+')';
- a.innerHTML+=`<p class="hint">هر بخش گردونه رنگ و وزن انتخاب مخصوص خودش را دارد.</p><div class="wheelbox"><div class="pointer"></div><div id="wheel" style="background:${gradient}"></div><div class="wheelcenter">LUCKY</div></div><button class="btn pink" id="spinWheel">چرخاندن گردونه</button><div class="result" id="wheelResult">ببینیم گردونه چه انتخاب می‌کند!</div>`;
- $('spinWheel').onclick=()=>{
-  if(!ready||busy)return;busy=true;$('spinWheel').disabled=true;
-  let chosen=weighted(items),idx=items.indexOf(chosen),target=360*6+(360-(stops[idx].start+stops[idx].angle/2));
-  $('wheel').style.transform='rotate('+target+'deg)';
-  setTimeout(()=>{$('wheelResult').innerHTML='🎯 '+esc(chosen.name);finish('نتیجه گردونه: '+chosen.name,!isLoser(chosen.name))},4700);
- };
-}
-function cardsGame(a){
- let items=config.cards.items.filter(x=>x.name).slice();
- if(!items.length)items=[{name:'جایزه',weight:1}];
- items.sort(()=>Math.random()-.5);
- a.innerHTML+=`<p class="hint">یکی از کارت‌ها را انتخاب کن و محتوای پنهان آن را ببین.</p><div class="cards">${items.map((x,i)=>`<button class="pick" data-i="${i}">?</button>`).join('')}</div><div class="result" id="cardResult">یک کارت انتخاب کن.</div>`;
- [...a.querySelectorAll('.pick')].forEach((b,i)=>b.onclick=()=>{
-  if(!ready||busy)return;busy=true;b.classList.add('open');b.textContent=items[i].name;
-  a.querySelectorAll('.pick').forEach(x=>x.disabled=true);
-  $('cardResult').textContent='کارت انتخابی: '+items[i].name;
-  finish('محتوای کارت: '+items[i].name,!isLoser(items[i].name));
- });
-}
-function scratchGame(a){
- let items=config.scratch.items.filter(x=>x.name);
- if(!items.length)items=[{name:'جایزه ویژه',weight:1}];
- let chosen=weighted(items);
- a.innerHTML+=`<p class="hint">با انگشت روی سطح کارت بکش تا نتیجه پنهان آشکار شود.</p><div class="scratchbox"><div id="scratchReveal">${esc(chosen.name)}</div><canvas id="scratch" width="340" height="150"></canvas></div><div class="result" id="scratchResult">سطح کارت را بخراش!</div><button class="btn cyan" id="reveal">نمایش کامل کارت</button>`;
- let cv=$('scratch'),ctx=cv.getContext('2d'),drawing=false,done=false;
- let g=ctx.createLinearGradient(0,0,340,150);g.addColorStop(0,'#ff29c6');g.addColorStop(.5,'#6320a3');g.addColorStop(1,'#00b9d1');
- ctx.fillStyle=g;ctx.fillRect(0,0,340,150);ctx.fillStyle='white';ctx.font='bold 20px Vazirmatn';ctx.textAlign='center';ctx.fillText('LUCKY WORLD',170,85);
- function rub(e){
-  if(!drawing||done||!ready)return;
-  let r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*340/r.width,y=(e.clientY-r.top)*150/r.height;
-  ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,20,0,7);ctx.fill();
-  let d=ctx.getImageData(0,0,340,150).data,clear=0;for(let i=3;i<d.length;i+=4)if(d[i]===0)clear++;
-  if(clear>d.length/4*.4)revealNow();
  }
- function revealNow(){
-  if(done||!ready)return;done=true;ctx.clearRect(0,0,340,150);
-  $('scratchResult').textContent='کارت آشکار شد: '+chosen.name;
-  finish('نتیجه کارت: '+chosen.name,!isLoser(chosen.name));
- }
- cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);rub(e)});
- cv.addEventListener('pointermove',rub);cv.addEventListener('pointerup',()=>drawing=false);cv.addEventListener('pointercancel',()=>drawing=false);
- $('reveal').onclick=revealNow;
-}
-function mysteryGame(a){
- let items=config.mystery.items.filter(x=>x.name).slice().sort(()=>Math.random()-.5);
- a.innerHTML+=`<p class="hint">یک جعبه را انتخاب کن تا محتویات مخفی آن آشکار شود.</p><div class="boxgrid">${items.map((x,i)=>`<button class="mysterybox" data-i="${i}">🎁<small>جعبه ${fa(i+1)}</small></button>`).join('')}</div><div class="result" id="mysteryResult">کدام جعبه را انتخاب می‌کنی؟</div>`;
- [...a.querySelectorAll('.mysterybox')].forEach((b,i)=>b.onclick=()=>{
-  if(!ready||busy)return;busy=true;b.classList.add('open');b.textContent=items[i].name;
-  a.querySelectorAll('.mysterybox').forEach(x=>x.disabled=true);
-  $('mysteryResult').textContent='محتوای جعبه: '+items[i].name;
-  finish('جعبه '+fa(i+1)+' — '+items[i].name,!isLoser(items[i].name));
- });
-}
-function diceGame(a){
- let c=config.dice;
- a.innerHTML+=`<p class="hint">تاس‌ها را بینداز. مجموع باید با قانون انتخابی تو مطابقت داشته باشد.</p><div id="diceArea"></div><div class="numberdisplay" id="diceTotal">؟</div><p class="muted">هدف: ${c.rule==='greater'?'حداقل':'حداکثر'} ${fa(c.target)}</p><button class="btn pink" id="rollDice">انداختن تاس‌ها</button><div class="result" id="diceResult">آماده‌ای؟</div>`;
- $('rollDice').onclick=()=>{
-  if(!ready||busy)return;busy=true;$('rollDice').disabled=true;
-  let t=0,timer=setInterval(()=>{
-   let nums=Array.from({length:c.diceCount},()=>1+Math.floor(Math.random()*c.sides));
-   $('diceArea').innerHTML=nums.map(n=>`<span class="dice">${['⚀','⚁','⚂','⚃','⚄','⚅'][Math.min(5,n-1)]}</span>`).join('');
-   $('diceTotal').textContent=fa(nums.reduce((s,n)=>s+n,0));sound(350+t*20,.04);t++;
-   if(t>12){
-    clearInterval(timer);let sum=nums.reduce((s,n)=>s+n,0),won=c.rule==='greater'?sum>=c.target:sum<=c.target;
-    $('diceResult').textContent='مجموع تاس‌ها: '+fa(sum)+(won?' — برنده شدی!':' — این بار باختی.');
-    finish('مجموع تاس‌ها: '+fa(sum),won);
+
+ let pts=p.flat().filter(Boolean).length*10+cleared*cleared*100;
+ block.score+=pts;
+ block.pieces[i]=null;
+ block.selected=-1;
+
+ if(block.pieces.every(v=>!v))block.pieces=randPieces();
+
+ let bs=data.blockStats[block.player];
+
+ if(block.score>bs.best){
+  let old=bs.best;
+  bs.best=block.score;
+  let milestones=[
+   [100,100],[500,500],[1000,1500],
+   [2500,4000],[5000,10000],[10000,25000]
+  ];
+  let paid=0;
+
+  milestones.forEach(([threshold,reward])=>{
+   if(old<threshold&&block.score>=threshold&&!bs.paid.includes(threshold)){
+    bs.paid.push(threshold);
+    paid+=reward;
    }
-  },110);
- };
-}
-function doorsGame(a){
- let items=config.doors.items.filter(x=>x.name).slice().sort(()=>Math.random()-.5);
- a.innerHTML+=`<p class="hint">یکی از درهای بسته را باز کن. پشت هر در نتیجه‌ای متفاوت پنهان شده است.</p><div class="doorgrid">${items.map((x,i)=>`<button class="door" data-i="${i}">🚪<small>در ${fa(i+1)}</small></button>`).join('')}</div><div class="result" id="doorResult">کدام در را باز می‌کنی؟</div>`;
- [...a.querySelectorAll('.door')].forEach((b,i)=>b.onclick=()=>{
-  if(!ready||busy)return;busy=true;b.classList.add('open');b.textContent=items[i].name;
-  a.querySelectorAll('.door').forEach(x=>x.disabled=true);
-  $('doorResult').textContent='پشت در '+fa(i+1)+': '+items[i].name;
-  finish('در '+fa(i+1)+' — '+items[i].name,!isLoser(items[i].name));
- });
-}
-function treasureGame(a){
- let c=config.treasure,n=c.size*c.size,treasureCount=Math.min(c.treasures,n);
- let spots=new Set();while(spots.size<treasureCount)spots.add(Math.floor(Math.random()*n));
- let chosenItems=c.items.filter(x=>x.name);
- let found=0,used=0,ended=false;
- a.innerHTML+=`<p class="hint">نقشه را جست‌وجو کن. تعداد انتخاب‌های تو ${fa(c.tries)} است. گنج‌ها در خانه‌های مخفی پنهان شده‌اند.</p><div class="gridtreasure" id="treasureGrid">${Array.from({length:n},(_,i)=>`<button class="cell" data-i="${i}">?</button>`).join('')}</div><div class="result" id="treasureResult">گنج پیدا کن!</div>`;
- [...a.querySelectorAll('.cell')].forEach(b=>b.onclick=()=>{
-  if(!ready||busy||ended||used>=c.tries)return;
-  let i=Number(b.dataset.i);used++;b.disabled=true;
-  if(spots.has(i)){
-   found++;b.textContent='💎';b.classList.add('open');sound(800,.15);
-  }else{b.textContent='×';b.classList.add('open');sound(220,.1)}
-  $('treasureResult').textContent='گنج پیدا شده: '+fa(found)+' از '+fa(treasureCount)+' | انتخاب باقی‌مانده: '+fa(c.tries-used);
-  if(found>=treasureCount||used>=c.tries){
-   ended=true;busy=true;
-   let won=found>0;
-   let detail='از '+fa(used)+' انتخاب، '+fa(found)+' گنج پیدا شد.';
-   if(found>0&&chosenItems.length){let item=weighted(chosenItems);detail+=' جایزه: '+item.name;won=!isLoser(item.name)}
-   finish(detail,won);
-  }
- });
-}
-function numberGame(a){
- let c=config.number,min=Math.min(c.min,c.max-1),max=Math.max(c.max,min+1);
- let secret=Math.floor(Math.random()*(max-min+1))+min,attempts=0,done=false;
- a.innerHTML+=`<p class="hint">عدد مخفی بین ${fa(min)} تا ${fa(max)} است. با ${fa(c.attempts)} فرصت آن را پیدا کن.</p>
- <div class="numberdisplay" id="numberHint">؟</div>
- <label>حدس تو</label><input id="guess" type="number" min="${min}" max="${max}" placeholder="یک عدد وارد کن">
- <button class="btn pink" id="guessBtn" style="width:100%;margin-top:10px">ثبت حدس</button>
- <div class="result" id="guessResult">منتظر اولین حدس هستیم.</div>`;
- $('guessBtn').onclick=()=>{
-  if(!ready||busy||done)return;
-  let g=Number($('guess').value);
-  if(!Number.isInteger(g)||g<min||g>max){alert('یک عدد معتبر در محدوده بازی وارد کن.');return}
-  attempts++;$('guess').value='';
-  if(g===secret){
-   done=true;busy=true;$('numberHint').textContent=fa(secret);
-   $('guessResult').textContent='آفرین! عدد مخفی را پیدا کردی.';
-   finish('عدد '+fa(secret)+' را در '+fa(attempts)+' تلاش پیدا کردی.',true);
-  }else if(attempts>=c.attempts){
-   done=true;busy=true;$('numberHint').textContent=fa(secret);
-   $('guessResult').textContent='فرصت‌ها تمام شد. عدد مخفی '+fa(secret)+' بود.';
-   finish('عدد مخفی '+fa(secret)+' بود و پیدا نشد.',false);
+  });
+
+  if(paid){
+   data.wallets[block.player].balance+=paid;
+   data.wallets[block.player].prizes.push({
+    kind:'money',amount:paid,
+    title:'پاداش رکورد NEON BLOCK PUZZLE',
+    received:true,date:new Date().toLocaleString('fa-IR')
+   });
+   $('blockMsg').textContent=`رکورد جدید! ${fmt(paid)} تومان پاداش به حساب ${names[block.player]} واریز شد.`;
   }else{
-   $('guessResult').textContent=(g<secret?'عدد مخفی بزرگ‌تر است. ':'عدد مخفی کوچک‌تر است. ')+'فرصت باقی‌مانده: '+fa(c.attempts-attempts);
-   sound(300,.08);
+   $('blockMsg').textContent='رکورد جدید ثبت شد!';
   }
- };
+ }else{
+  $('blockMsg').textContent=cleared?`عالی! ${cleared} خط حذف شد.`:'ادامه بده!';
+ }
+
+ bs.total+=pts;
+ save();
+ renderBlock();
+
+ if(!hasAnyMove()){
+  $('blockMsg').textContent+=' بازی تمام شد؛ برای شروع دوباره دکمه شروع را بزن.';
+ }
 }
-function clearData(){
- if(!confirm('تاریخچه و آمار بردها پاک شوند؟'))return;
- history=[];wins=[0,0];save();render();
+
+function hasAnyMove(){
+ return block.pieces.some(p=>{
+  if(!p)return false;
+  for(let y=0;y<10;y++)
+   for(let x=0;x<10;x++)
+    if(canPlace(p,y,x))return true;
+  return false;
+ });
 }
-function exportData(){
- let blob=new Blob([JSON.stringify({history,wins,config},null,2)],{type:'application/json'});
- let url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='lucky-world-history.json';a.click();URL.revokeObjectURL(url);
-}
-render();
+
+renderGames();
+renderTop();
+startBlock();
 </script>
 </body>
 </html>
