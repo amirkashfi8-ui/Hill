@@ -4,730 +4,303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10151d">
-<title>FOOTBALL TYCOON 1.0</title>
+<title>LUCKY WORLD</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#10151d;--panel:#1a2330;--panel2:#222e3d;--gold:#e5b94c;--green:#32b879;--red:#e45d63;--muted:#9ba9b9;--line:#344253}
-body{margin:0;background:var(--bg);color:#f4f6f8;font-family:Tahoma,Arial,sans-serif;font-size:13px}
-button,select,input{font:inherit}
-button{border:0;border-radius:9px;padding:10px 13px;background:var(--gold);color:#171717;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.35;cursor:not-allowed}
-button.secondary{background:var(--panel2);color:#eee;border:1px solid var(--line)}
-button.danger{background:#71363d;color:white}
-button.green{background:var(--green);color:#071b12}
-input,select{background:#111923;color:white;border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
-header{position:sticky;top:0;z-index:5;background:#141d28;border-bottom:1px solid var(--line);padding:12px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.logo{font-weight:900;letter-spacing:1px;color:var(--gold);font-size:17px}
-.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
-.clubname{font-size:12px;text-align:left}
-.clubname b{display:block;color:white;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
-.stat{background:var(--panel);padding:8px;border-radius:9px;text-align:center}
-.stat small{display:block;color:var(--muted);font-size:10px}
-.stat b{display:block;margin-top:4px;color:var(--gold);font-size:13px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#141d28;position:sticky;top:91px;z-index:4}
-nav button{white-space:nowrap;background:var(--panel2);color:#ccd4df;font-size:11px;padding:9px 12px}
-nav button.active{background:var(--gold);color:#171717}
-main{padding:12px;max-width:900px;margin:auto;padding-bottom:45px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:12px}
-h2{font-size:16px;margin:0 0 12px;color:var(--gold)}
-h3{font-size:13px;margin:0 0 9px}
-.muted{color:var(--muted)}
-.small{font-size:10px;color:var(--muted)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.tile{background:var(--panel2);padding:11px;border-radius:10px}
-.tile b{display:block;font-size:16px;margin-top:5px}
-.tag{display:inline-block;padding:4px 7px;border-radius:6px;background:#344254;font-size:10px}
-.good{color:#69d7a1}.bad{color:#ff8585}.gold{color:var(--gold)}
-hr{border:0;border-top:1px solid var(--line);margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:11px}
-th,td{padding:9px 5px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted);font-weight:normal}
-tr.me{background:#34432f}
-tr.me td{color:#fff;font-weight:bold}
-.list{display:flex;flex-direction:column;gap:7px}
-.item{background:var(--panel2);padding:10px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.item .info{min-width:0;flex:1}
-.item b{display:block;margin-bottom:4px}
-.item button{font-size:10px;padding:8px}
-.pill{display:inline-block;border-radius:20px;background:#303e4e;padding:4px 8px;font-size:10px}
-.pitch{width:100%;display:block;border-radius:10px;background:#17663f;border:2px solid #6ab17d}
-.matchscore{text-align:center;padding:12px;background:#101923;border-radius:10px;margin-bottom:10px}
-.score{font-size:30px;font-weight:900;letter-spacing:4px;color:white}
-.teamnames{display:flex;justify-content:space-around;align-items:center;gap:6px;font-weight:bold}
-.matchcontrols{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.matchcontrols button{flex:1;min-width:95px}
-.events{height:150px;overflow:auto;background:#101923;border-radius:9px;padding:9px;line-height:1.9;font-size:11px}
-.event{border-bottom:1px solid #273442;padding:3px 0}
-.event.goal{color:#f6d16c;font-weight:bold}
-.event.warn{color:#ff9999}
-.playerdot{font-size:10px}
-.bar{height:7px;background:#101923;border-radius:8px;overflow:hidden;margin-top:5px}
-.bar i{display:block;height:100%;background:var(--green)}
-.fieldgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.fieldslot{background:#263747;padding:9px 5px;border-radius:8px;text-align:center;font-size:10px}
-.fieldslot b{display:block;color:var(--gold);font-size:12px;margin-bottom:4px}
-select{width:100%}
-.notice{padding:10px;border-radius:8px;background:#24374a;color:#cfe2f5;line-height:1.8}
-.footer{text-align:center;color:#718096;font-size:10px;padding:20px}
-@media(min-width:650px){.grid2.wide{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(6,1fr)}nav{top:91px}}
+:root{--bg:#090d19;--panel:#151d31;--panel2:#202b45;--gold:#ffd166;--pink:#ff4d9d;--blue:#52c7ff;--green:#4ce0a1;--text:#f4f6ff;--muted:#a9b3ca}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#29375c 0,#10172a 38%,#080b14 80%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{border:0;cursor:pointer;color:white}
+header{padding:22px 14px 14px;text-align:center}
+.logo{font-size:clamp(28px,7vw,44px);font-weight:1000;letter-spacing:2px;color:var(--gold);text-shadow:0 0 18px #ffb52e66}
+.subtitle{font-size:11px;color:#aab8d5;letter-spacing:2px;margin-top:6px}
+.topbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto;max-width:850px}
+.pill{background:#1b2740;border:1px solid #354565;border-radius:30px;padding:8px 13px;font-size:12px}
+.pill b{color:var(--gold)}
+.wrap{max-width:900px;margin:auto;padding:0 12px 35px}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.player{background:linear-gradient(145deg,#202c47,#141c30);border:1px solid #354663;border-radius:17px;padding:13px;text-align:center}
+.player.active{border:2px solid var(--gold);box-shadow:0 0 18px #ffcf5c33}
+.player .name{font-size:17px;font-weight:bold}
+.player .score{font-size:25px;color:var(--gold);font-weight:bold;margin-top:5px}
+.player small{color:var(--muted)}
+.section{background:#131b2d;border:1px solid #293754;border-radius:18px;padding:15px;margin:13px 0;box-shadow:0 10px 25px #0003}
+.section h3{margin:0 0 12px;font-size:15px}
+.turn{color:var(--gold);font-weight:bold}
+label{display:block;color:#b9c5dc;font-size:12px;margin:10px 0 5px}
+input,select,textarea{width:100%;background:#0b1222;border:1px solid #344565;border-radius:10px;color:white;padding:11px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+.row{display:flex;gap:9px}
+.row>*{flex:1;min-width:0}
+.btn{background:linear-gradient(135deg,#4778e8,#7450cf);padding:12px 16px;border-radius:11px;font-weight:bold;box-shadow:0 5px 14px #0003}
+.btn.gold{background:linear-gradient(135deg,#ffcf61,#ed8b26);color:#281900}
+.btn.green{background:linear-gradient(135deg,#23bd91,#168c76)}
+.btn.red{background:linear-gradient(135deg,#e54e75,#a82b57)}
+.btn.dark{background:#293754}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.game{background:linear-gradient(145deg,#202d49,#141b2d);border:1px solid #344563;border-radius:15px;padding:13px 5px;text-align:center;min-height:100px}
+.game:active{transform:scale(.97)}
+.game .emoji{font-size:30px;display:block;margin-bottom:8px}
+.game strong{font-size:12px}
+.game.active{border-color:var(--gold);box-shadow:0 0 15px #ffd16633}
+.hidden{display:none!important}
+.gamearea{min-height:230px;text-align:center;padding:10px 0}
+.gamearea h2{color:var(--gold);font-size:21px;margin:6px 0 12px}
+.result{margin:12px 0;background:#0b1425;border:1px solid #354563;padding:13px;border-radius:13px;min-height:48px;line-height:1.9}
+.big{font-size:36px;font-weight:bold;color:var(--gold);margin:18px 0}
+.slot{display:flex;justify-content:center;gap:9px;margin:25px auto}
+.reel{width:75px;height:85px;background:linear-gradient(#fff,#d8e1f4);color:#171d2d;border-radius:13px;display:grid;place-items:center;font-size:43px;box-shadow:inset 0 0 10px #777}
+#plinko{width:100%;max-width:390px;height:350px;background:#0a1222;border-radius:14px;border:1px solid #344563;touch-action:manipulation}
+.bins{display:flex;justify-content:center;gap:4px;max-width:390px;margin:5px auto}
+.bin{flex:1;background:#273957;border-radius:5px;padding:6px 1px;font-size:10px;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px auto;max-width:430px}
+.cardpick{height:90px;border-radius:12px;background:linear-gradient(145deg,#7b4bd4,#292c71);border:2px solid #a68aff;font-size:30px;font-weight:bold}
+.cardpick.open{background:linear-gradient(145deg,#ffd56a,#df8b29);color:#281900;border-color:#fff0b0;font-size:14px}
+.scratchwrap{position:relative;width:min(100%,340px);height:150px;margin:20px auto;border-radius:14px;overflow:hidden;background:#162844;border:2px solid #667da7}
+#scratchReveal{position:absolute;inset:0;display:grid;place-items:center;font-size:23px;font-weight:bold;color:var(--gold)}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.marbletrack{position:relative;max-width:480px;margin:15px auto;background:#0a1222;border:1px solid #344563;border-radius:12px;padding:10px;overflow:hidden}
+.lane{height:38px;border-bottom:1px dashed #52617b;position:relative;text-align:right}
+.marble{position:absolute;right:0;top:3px;width:30px;height:30px;border-radius:50%;box-shadow:inset -5px -5px 8px #0006,0 0 8px #fff5}
+.prizeentry{display:grid;grid-template-columns:1fr 75px 35px;gap:6px;margin:7px 0}
+.prizeentry input{padding:9px}
+.prizeentry button{border-radius:8px;background:#963d5c}
+.historyitem{padding:10px;border-bottom:1px solid #293754;font-size:12px;line-height:1.8}
+.historyitem:last-child{border:0}
+.muted{color:var(--muted);font-size:11px}
+footer{text-align:center;color:#66738e;font-size:10px;padding:15px}
+@media(max-width:420px){.games{grid-template-columns:repeat(2,1fr)}.game{min-height:88px}.row{gap:6px}.section{padding:12px}.reel{width:67px}}
 </style>
 </head>
 <body>
 <header>
- <div class="top">
-  <div class="logo">FOOTBALL TYCOON<small>MANAGER EDITION · 1.0</small></div>
-  <div class="clubname"><span class="muted">مدیرعامل و سرمربی</span><b>🔴 پرسپولیس</b></div>
+ <div class="logo">🎰 LUCKY WORLD</div>
+ <div class="subtitle">AMIR & SAMIRA EDITION · VERSION 1.0</div>
+ <div class="topbar">
+  <span class="pill">👥 دو نفره</span>
+  <span class="pill">🔄 نوبتی</span>
+  <span class="pill">🏆 جایزه اختصاصی</span>
  </div>
- <div class="stats" id="topStats"></div>
 </header>
-<nav id="nav"></nav>
-<main id="app"></main>
-<div class="footer">FOOTBALL TYCOON · نسخه آزمایشی ۱.۰ · ذخیره خودکار روی دستگاه</div>
+<div class="wrap">
+ <div class="players">
+  <div class="player active" id="p0"><div class="name">👑 امیر</div><div class="score" id="s0">۰</div><small>تعداد برد</small></div>
+  <div class="player" id="p1"><div class="name">💖 سمیرا</div><div class="score" id="s1">۰</div><small>تعداد برد</small></div>
+ </div>
+
+ <div class="section">
+  <h3>🎯 وضعیت مسابقه</h3>
+  <div class="row">
+   <div><small class="muted">نوبت فعلی</small><div class="turn" id="turnName">امیر</div></div>
+   <div><small class="muted">بازی انتخاب‌شده</small><div id="gameName">هنوز انتخاب نشده</div></div>
+  </div>
+  <div class="result" id="prizeStatus">قبل از شروع هر مسابقه، جایزه آن را تعیین کنید.</div>
+ </div>
+
+ <div class="section" id="setup">
+  <h3>🎁 تعیین جایزه مسابقه</h3>
+  <label>عنوان جایزه</label>
+  <input id="prizeTitle" placeholder="مثلاً جایزه ویژه امشب">
+  <div class="row">
+   <div><label>نوع جایزه</label><select id="prizeType"><option value="money">💰 پول نقد</option><option value="gift">🎁 هدیه دلخواه</option></select></div>
+   <div><label>مبلغ یا توضیح جایزه</label><input id="prizeValue" placeholder="مثلاً ۱۰۰ تومان"></div>
+  </div>
+  <label>بازی موردنظر</label>
+  <div class="row">
+   <button class="btn gold" onclick="prepareGame()">ثبت جایزه و شروع بازی</button>
+   <button class="btn dark" onclick="resetSetup()">پاک کردن</button>
+  </div>
+  <p class="muted">این بازی فقط نتیجه و جایزه توافقی شما را ثبت می‌کند و هیچ پرداخت یا انتقال پولی انجام نمی‌دهد.</p>
+ </div>
+
+ <div class="section">
+  <h3>🕹️ انتخاب بازی</h3>
+  <div class="games">
+   <button class="game" onclick="chooseGame('slot')"><span class="emoji">🎰</span><strong>اسلات ماشین</strong></button>
+   <button class="game" onclick="chooseGame('plinko')"><span class="emoji">🔵</span><strong>پلینکو</strong></button>
+   <button class="game" onclick="chooseGame('lottery')"><span class="emoji">🎟️</span><strong>لاتاری</strong></button>
+   <button class="game" onclick="chooseGame('marble')"><span class="emoji">🏁</span><strong>مسابقه تیله‌ها</strong></button>
+   <button class="game" onclick="chooseGame('cards')"><span class="emoji">🃏</span><strong>کارت شانس</strong></button>
+   <button class="game" onclick="chooseGame('scratch')"><span class="emoji">🎫</span><strong>کارت خراشیدنی</strong></button>
+  </div>
+ </div>
+
+ <div class="section hidden" id="gamePanel">
+  <div class="gamearea" id="gameArea"></div>
+ </div>
+
+ <div class="section">
+  <h3>📊 آمار و تاریخچه</h3>
+  <div class="row">
+   <div class="pill">برد امیر: <b id="h0">۰</b></div>
+   <div class="pill">برد سمیرا: <b id="h1">۰</b></div>
+  </div>
+  <div id="history"><p class="muted">هنوز مسابقه‌ای ثبت نشده است.</p></div>
+  <div class="row">
+   <button class="btn dark" onclick="exportHistory()">📥 خروجی تاریخچه</button>
+   <button class="btn red" onclick="clearHistory()">حذف تاریخچه</button>
+  </div>
+ </div>
+
+ <div class="section">
+  <h3>⚙️ تنظیمات</h3>
+  <div class="row">
+   <div><label>صدای بازی</label><select id="soundSetting" onchange="saveSettings()"><option value="on">روشن</option><option value="off">خاموش</option></select></div>
+   <div><label>شدت صدا</label><select id="volumeSetting" onchange="saveSettings()"><option value="0.3">کم</option><option value="0.6" selected>متوسط</option><option value="1">زیاد</option></select></div>
+  </div>
+  <button class="btn dark" style="margin-top:10px" onclick="nextPlayer()">🔄 تغییر نوبت دستی</button>
+ </div>
+</div>
+<footer>LUCKY WORLD · ساخته شده برای امیر و سمیرا ❤️</footer>
+
 <script>
-"use strict";
-
-/* ---------- داده‌های پایه ---------- */
-const TEAM_NAMES=[
-"پرسپولیس","استقلال","سپاهان","تراکتور","فولاد","ذوب‌آهن",
-"ملوان","گل‌گهر","خیبر","آلومینیوم اراک","پیکان","چادرملو",
-"فجر سپاسی","شمس‌آذر","استقلال خوزستان","نساجی","صنعت نفت","مس شهر بابک"
-];
-const TEAM_RATINGS={
-"پرسپولیس":78,"استقلال":78,"سپاهان":77,"تراکتور":77,
-"فولاد":72,"ذوب‌آهن":68,"ملوان":69,"گل‌گهر":71,
-"خیبر":65,"آلومینیوم اراک":67,"پیکان":65,"چادرملو":66,
-"فجر سپاسی":64,"شمس‌آذر":66,"استقلال خوزستان":63,
-"نساجی":66,"صنعت نفت":64,"مس شهر بابک":62
-};
-const FIRST_NAMES=["مهدی","علی","محمد","امیر","رضا","سعید","حسین","آرمان","پارسا","یاسین","پوریا","سامان","میلاد","احسان","عرفان","امید","شهاب","اشکان","سینا","فرشاد"];
-const LAST_NAMES=["احمدی","کریمی","رضایی","محمدی","حسینی","قاسمی","جعفری","صادقی","نوری","اکبری","موسوی","حیدری","مرادی","رحمانی","عباسی","کاظمی","اسدی","یوسفی"];
-const POSITIONS=["GK","CB","CB","LB","RB","CM","CM","DM","AM","LW","RW","ST","ST","CB","CM","RW","LB","GK"];
-const POS_FA={GK:"دروازه‌بان",CB:"مدافع میانی",LB:"مدافع چپ",RB:"مدافع راست",CM:"هافبک",DM:"هافبک دفاعی",AM:"هافبک هجومی",LW:"وینگر چپ",RW:"وینگر راست",ST:"مهاجم"};
-const FORMATIONS={
-"4-3-3":[["GK",1],["LB",1],["CB",2],["RB",1],["CM",2],["DM",1],["LW",1],["ST",1],["RW",1]],
-"4-4-2":[["GK",1],["LB",1],["CB",2],["RB",1],["LM",1],["CM",2],["RM",1],["ST",2]],
-"4-2-3-1":[["GK",1],["LB",1],["CB",2],["RB",1],["DM",2],["LW",1],["AM",1],["RW",1],["ST",1]],
-"3-5-2":[["GK",1],["CB",3],["LM",1],["CM",2],["AM",1],["RM",1],["ST",2]],
-"5-3-2":[["GK",1],["LB",1],["CB",3],["RB",1],["CM",3],["ST",2]]
-};
 const $=id=>document.getElementById(id);
-const money=n=>Math.round(n).toLocaleString("fa-IR");
-const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const uid=()=>Math.random().toString(36).slice(2,9);
-
-function makePlayer(team,pos,index,rating){
- const base=rating+rnd(-9,8);
- return {
-  id:uid(),name:pick(FIRST_NAMES)+" "+pick(LAST_NAMES),
-  team,pos,age:rnd(19,34),overall:Math.max(45,Math.min(89,base)),
-  stamina:rnd(82,100),morale:rnd(70,96),value:Math.max(120000,Math.round((base*base*1800+rnd(0,500000))/10000)*10000),
-  wage:Math.round((base*base*65)/1000)*1000,
-  goals:0,apps:0,injury:0
- };
-}
-function makeSquad(team){
- const rating=TEAM_RATINGS[team];
- return POSITIONS.map((p,i)=>makePlayer(team,p,i,rating+(p==="ST"||p==="AM"?2:0)));
-}
-function createInitialState(){
- const teams=TEAM_NAMES.map(name=>({
-  name,rating:TEAM_RATINGS[name],squad:makeSquad(name),
-  pts:0,pl:0,w:0,d:0,l:0,gf:0,ga:0
- }));
- const club=teams.find(t=>t.name==="پرسپولیس");
- club.squad.forEach((p,i)=>{
-  p.name=["پیام نیازمند","مرتضی پورعلی‌گنجی","گئورگی گولسیانی","میلاد محمدی","دانیال اسماعیلی‌فر","سروش رفیعی","مسعود ریگی","محمد خدابنده‌لو","اوستون اورونوف","علی علیپور","عیسی آل‌کثیر","فرشاد فرجی","امید عالیشاه","وحید امیری","محمدحسین کنعانی‌زادگان","یاسین سلمانی","میلاد سرلک","امیررضا رفیعی"][i];
- });
- const s={
-  version:1,season:1405,week:1,club:"پرسپولیس",cash:35000000,
-  reputation:68,stadium:25000,formation:"4-3-3",tactic:"متعادل",
-  teams,market:[],history:[],fixtures:[],played:false,
-  selectedTab:"home",lastMatch:null,match:null,seasonHistory:[],
-  academy:[],sponsorIncome:1500000
- };
- s.fixtures=makeFixtures(teams.map(t=>t.name));
- s.market=makeMarket(s);
- return s;
-}
-
-/* ---------- برنامه مسابقات رفت و برگشت ---------- */
-function makeFixtures(names){
- let arr=names.slice();
- if(arr.length%2)arr.push("استراحت");
- let n=arr.length,rounds=[];
- for(let r=0;r<n-1;r++){
-  let games=[];
-  for(let i=0;i<n/2;i++){
-   let a=arr[i],b=arr[n-1-i];
-   if(a!=="استراحت"&&b!=="استراحت"){
-    if((r+i)%2===0)games.push({home:a,away:b,played:false});
-    else games.push({home:b,away:a,played:false});
-   }
-  }
-  rounds.push(games);
-  arr=[arr[0],arr[n-1],...arr.slice(1,n-1)];
- }
- const second=rounds.map(g=>g.map(x=>({home:x.away,away:x.home,played:false})));
- return rounds.concat(second);
-}
-function makeMarket(s){
- let arr=[];
- for(let i=0;i<24;i++){
-  const p=makePlayer("بازیکن آزاد",pick(["GK","CB","LB","RB","CM","DM","AM","LW","RW","ST"]),i,rnd(58,79));
-  p.value=Math.round(p.value*(i<4?1.5:1));
-  p.wage=Math.round(p.wage*1.1);
-  arr.push(p);
- }
- return arr;
-}
-
-/* ---------- ذخیره‌سازی ---------- */
-const SAVE_KEY="football_tycoon_v1_perspolis";
-let state;
+const names=['امیر','سمیرا'];
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let active=0, selected='', ready=false, prize=null, history=[], wins=[0,0], busy=false;
+let settings={sound:'on',volume:'0.6'};
+const gameTitles={slot:'اسلات ماشین',plinko:'پلینکو',lottery:'لاتاری',marble:'مسابقه تیله‌ها',cards:'کارت شانس',scratch:'کارت خراشیدنی'};
 try{
- const raw=localStorage.getItem(SAVE_KEY);
- state=raw?JSON.parse(raw):createInitialState();
- if(!state||!state.teams||!state.fixtures)state=createInitialState();
-}catch(e){state=createInitialState();}
+ const saved=JSON.parse(localStorage.getItem('luckyWorldSave')||'{}');
+ active=saved.active||0;history=saved.history||[];wins=saved.wins||[0,0];settings=saved.settings||settings;
+}catch(e){}
 function save(){
- try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}
- catch(e){console.warn("Save failed",e);}
+ localStorage.setItem('luckyWorldSave',JSON.stringify({active,history,wins,settings}));
 }
-function club(){return state.teams.find(t=>t.name===state.club);}
-function team(name){return state.teams.find(t=>t.name===name);}
-function sortedTable(){
- return state.teams.slice().sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
-}
-function currentFixture(){
- return (state.fixtures[state.week-1]||[]).find(f=>f.home===state.club||f.away===state.club);
-}
-function activePlayers(){
- return club().squad.slice().sort((a,b)=>b.overall-a.overall);
-}
-function playerById(id){
- for(const t of state.teams){const p=t.squad.find(x=>x.id===id);if(p)return p;}
- return null;
-}
-function fmtPos(p){return POS_FA[p]||p;}
-function overallTeam(t){
- const players=t.squad.filter(p=>!p.injury);
- if(!players.length)return t.rating;
- return Math.round(players.reduce((a,p)=>a+p.overall,0)/players.length);
-}
-
-/* ---------- رابط کاربری ---------- */
-const TABS=[
- ["home","خانه"],["squad","ترکیب"],["tactics","تاکتیک"],["match","مسابقه"],
- ["league","جدول لیگ"],["transfers","نقل‌وانتقالات"],["finance","مالی"],["history","تاریخچه"]
-];
 function render(){
- $("topStats").innerHTML=`
- <div class="stat"><small>فصل</small><b>${state.season}</b></div>
- <div class="stat"><small>هفته</small><b>${state.week} / 34</b></div>
- <div class="stat"><small>بودجه</small><b>${money(state.cash)}</b></div>
- <div class="stat"><small>قدرت تیم</small><b>${overallTeam(club())}</b></div>
- <div class="stat"><small>اعتبار</small><b>${state.reputation}</b></div>
- <div class="stat"><small>وضعیت</small><b>${state.played?"پایان هفته":"آماده بازی"}</b></div>`;
- $("nav").innerHTML=TABS.map(([id,label])=>`<button class="${state.selectedTab===id?"active":""}" onclick="tab('${id}')">${label}</button>`).join("");
- const views={home:homeView,squad:squadView,tactics:tacticsView,match:matchView,league:leagueView,transfers:transfersView,finance:financeView,history:historyView};
- $("app").innerHTML=(views[state.selectedTab]||homeView)();
+ $('s0').textContent=fa(wins[0]);$('s1').textContent=fa(wins[1]);
+ $('h0').textContent=fa(wins[0]);$('h1').textContent=fa(wins[1]);
+ $('p0').classList.toggle('active',active===0);$('p1').classList.toggle('active',active===1);
+ $('turnName').textContent=names[active];
+ $('soundSetting').value=settings.sound;$('volumeSetting').value=settings.volume;
+ $('history').innerHTML=history.length?history.slice().reverse().map(h=>`<div class="historyitem">🏆 <b>${h.winner}</b> برنده شد · ${h.game}<br>🎁 ${h.prize}<br><span class="muted">${h.date}</span></div>`).join(''):'<p class="muted">هنوز مسابقه‌ای ثبت نشده است.</p>';
 }
-function tab(id){state.selectedTab=id;save();render();}
-
-/* ---------- صفحه خانه ---------- */
-function homeView(){
- const f=currentFixture();
- const table=sortedTable();
- const rank=table.findIndex(t=>t.name===state.club)+1;
- const last=state.lastMatch;
- return `
- <section class="panel">
-  <div class="row"><h2>داشبورد باشگاه</h2><span class="tag">مدیرعامل: شما</span></div>
-  <div class="grid2">
-   <div class="tile"><span class="muted">رتبه در لیگ</span><b>${rank} از ۱۸</b></div>
-   <div class="tile"><span class="muted">امتیاز</span><b>${club().pts}</b></div>
-   <div class="tile"><span class="muted">بازی انجام‌شده</span><b>${club().pl}</b></div>
-   <div class="tile"><span class="muted">تفاضل گل</span><b>${club().gf-club().ga}</b></div>
-  </div>
- </section>
- <section class="panel">
-  <h2>مسابقه بعدی · هفته ${state.week}</h2>
-  ${f?`
-   <div class="matchscore">
-    <div class="teamnames"><span>${f.home}</span><span class="muted">مقابل</span><span>${f.away}</span></div>
-    <div class="score">VS</div>
-    <span class="small">${f.home===state.club?"میزبان":"میهمان"} · لیگ برتر ایران</span>
-   </div>
-   <button class="green" style="width:100%" onclick="startMatch()">ورود به مسابقه</button>
-  `:`<div class="notice">فصل به پایان رسیده است. می‌توانی فصل جدید را آغاز کنی.</div>
-   <button style="width:100%;margin-top:8px" onclick="newSeason()">شروع فصل جدید</button>`}
- </section>
- <section class="panel">
-  <h2>وضعیت تیم</h2>
-  <div class="grid2">
-   <div class="tile"><span class="muted">آرایش</span><b>${state.formation}</b></div>
-   <div class="tile"><span class="muted">سبک بازی</span><b>${state.tactic}</b></div>
-   <div class="tile"><span class="muted">بازیکنان</span><b>${club().squad.length} نفر</b></div>
-   <div class="tile"><span class="muted">بازیکنان مصدوم</span><b>${club().squad.filter(p=>p.injury>0).length}</b></div>
-  </div>
- </section>
- <section class="panel">
-  <h2>آخرین نتیجه</h2>
-  ${last?`<div class="matchscore"><div class="teamnames"><span>${last.home}</span><span>${last.away}</span></div><div class="score">${last.hg} - ${last.ag}</div><span class="small">هفته ${last.week}</span></div>`:`<div class="muted">هنوز مسابقه‌ای انجام نشده است.</div>`}
- </section>
- <section class="panel">
-  <h2>جدول بالای لیگ</h2>
-  ${table.slice(0,5).map((t,i)=>`<div class="item"><div class="info"><b>${i+1}. ${t.name}</b><span class="small">${t.pl} بازی · ${t.w} برد · ${t.d} مساوی · ${t.l} باخت</span></div><b class="gold">${t.pts} امتیاز</b></div>`).join("")}
-  <button class="secondary" style="width:100%;margin-top:8px" onclick="tab('league')">مشاهده جدول کامل</button>
- </section>`;
+function saveSettings(){settings.sound=$('soundSetting').value;settings.volume=$('volumeSetting').value;save()}
+function sound(freq=500,duration=.12){
+ if(settings.sound==='off')return;
+ try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=freq;g.gain.value=Number(settings.volume)*.12;o.start();g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.stop(c.currentTime+duration)}catch(e){}
 }
-
-/* ---------- ترکیب ---------- */
-function squadView(){
- const players=activePlayers();
- return `<section class="panel">
- <div class="row"><h2>فهرست بازیکنان پرسپولیس</h2><span class="tag">${players.length} بازیکن</span></div>
- <div class="grid3">
- <div class="tile"><span class="small">میانگین قدرت</span><b>${overallTeam(club())}</b></div>
- <div class="tile"><span class="small">میانگین سن</span><b>${(players.reduce((a,p)=>a+p.age,0)/players.length).toFixed(1)}</b></div>
- <div class="tile"><span class="small">مصدوم</span><b>${players.filter(p=>p.injury>0).length}</b></div>
- </div><hr/>
- <div class="list">${players.map(p=>`
- <div class="item">
-  <div class="info"><b>${p.name} <span class="pill">${p.pos}</span></b>
-  <span class="small">${fmtPos(p.pos)} · سن ${p.age} · روحیه ${p.morale}</span>
-  <div class="bar"><i style="width:${p.stamina}%"></i></div>
-  <span class="small">آمادگی ${p.stamina}% ${p.injury?`· <span class="bad">مصدوم ${p.injury} هفته</span>`:""}</span>
-  </div>
-  <div style="text-align:center"><b class="gold">${p.overall}</b><span class="small">قدرت</span></div>
- </div>`).join("")}</div>
- </section>`;
+function resetSetup(){$('prizeTitle').value='';$('prizeValue').value='';$('prizeType').value='money'}
+function prepareGame(){
+ if(!selected){alert('اول یک بازی انتخاب کن.');return}
+ let value=$('prizeValue').value.trim();
+ if(!value){alert('مبلغ یا توضیح جایزه را وارد کن.');return}
+ prize={title:$('prizeTitle').value.trim()||'جایزه مسابقه',type:$('prizeType').value,value};
+ ready=true;
+ $('prizeStatus').innerHTML='🎁 جایزه این مسابقه: <b>'+esc(prize.title)+'</b> · '+esc(value)+'<br>نوبت بازی: <b>'+names[active]+'</b>';
+ launchGame();sound(700);
 }
-
-/* ---------- تاکتیک ---------- */
-function tacticsView(){
- const options=Object.keys(FORMATIONS);
- const tactics=["متعادل","مالکیت توپ","ضدحمله","پرس شدید","دفاع فشرده","بازی از کناره‌ها"];
- const players=activePlayers();
- return `<section class="panel">
- <h2>آرایش تیم</h2>
- <label class="small">انتخاب سیستم</label>
- <select id="formationSelect" onchange="setFormation(this.value)">
- ${options.map(x=>`<option ${state.formation===x?"selected":""}>${x}</option>`).join("")}
- </select>
- <hr/><h2>سبک بازی</h2>
- <div class="grid2">${tactics.map(x=>`<button class="${state.tactic===x?"":"secondary"}" onclick="setTactic('${x}')">${x}</button>`).join("")}</div>
- <hr/><h2>ترکیب پیشنهادی</h2>
- <div class="fieldgrid">${players.slice(0,11).map((p,i)=>`<div class="fieldslot"><b>${p.pos}</b>${p.name}<br><span class="gold">${p.overall}</span></div>`).join("")}</div>
- <p class="small">ترکیب پیشنهادی بر اساس قدرت بازیکنان است. انتخاب بازیکنان اصلی در نسخه‌های بعدی به‌صورت دستی قابل تنظیم خواهد بود.</p>
- </section>`;
+function chooseGame(id){
+ selected=id;ready=false;busy=false;
+ document.querySelectorAll('.game').forEach((el,i)=>el.classList.toggle('active',['slot','plinko','lottery','marble','cards','scratch'][i]===id));
+ $('gameName').textContent=gameTitles[id];
+ $('prizeStatus').textContent='جایزه را برای این مسابقه تعیین کن و دکمه شروع را بزن.';
+ $('gamePanel').classList.remove('hidden');
+ $('gameArea').innerHTML='<h2>'+gameTitles[id]+'</h2><p class="muted">جایزه را در بخش بالای صفحه مشخص کن.</p>';
+ $('setup').scrollIntoView({behavior:'smooth',block:'center'});
 }
-function setFormation(v){if(FORMATIONS[v])state.formation=v;save();render();}
-function setTactic(v){state.tactic=v;save();render();}
-
-/* ---------- جدول لیگ ---------- */
-function leagueView(){
- const rows=sortedTable();
- return `<section class="panel">
- <div class="row"><h2>جدول لیگ برتر ایران</h2><span class="tag">فصل ${state.season}</span></div>
- <div style="overflow-x:auto"><table>
- <thead><tr><th>#</th><th>تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل</th><th>تفاضل</th><th>امتیاز</th></tr></thead>
- <tbody>${rows.map((t,i)=>`<tr class="${t.name===state.club?"me":""}">
- <td>${i+1}</td><td style="text-align:right">${t.name}</td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}:${t.ga}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join("")}</tbody>
- </table></div>
- <p class="small">برد ۳ امتیاز · مساوی ۱ امتیاز · باخت صفر امتیاز</p>
- </section>
- <section class="panel"><h2>برنامه مسابقات پرسپولیس</h2>
- <div class="list">${state.fixtures.map((round,i)=>{
- const f=round.find(x=>x.home===state.club||x.away===state.club);
- if(!f)return "";
- return `<div class="item"><div class="info"><b>هفته ${i+1}: ${f.home} - ${f.away}</b><span class="small">${f.played?"برگزار شده":"برگزار نشده"}</span></div><span class="pill">${f.result||"VS"}</span></div>`;
- }).join("")}</div></section>`;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function launchGame(){
+ if(!ready||!selected)return;
+ busy=false;
+ let area=$('gameArea');
+ area.innerHTML='<h2>'+gameTitles[selected]+'</h2>';
+ if(selected==='slot')slotUI(area);
+ if(selected==='plinko')plinkoUI(area);
+ if(selected==='lottery')lotteryUI(area);
+ if(selected==='marble')marbleUI(area);
+ if(selected==='cards')cardsUI(area);
+ if(selected==='scratch')scratchUI(area);
+ $('gamePanel').scrollIntoView({behavior:'smooth',block:'start'});
 }
-
-/* ---------- نقل‌وانتقالات ---------- */
-function transfersView(){
- return `<section class="panel">
- <div class="row"><h2>بازار نقل‌وانتقالات</h2><span class="tag">${state.market.length} بازیکن</span></div>
- <div class="notice">برای خرید بازیکن باید بودجه کافی داشته باشی. بازیکنان خریداری‌شده به ترکیب پرسپولیس اضافه می‌شوند.</div>
- <hr/><div class="list">${state.market.map(p=>`
- <div class="item">
-  <div class="info"><b>${p.name} <span class="pill">${p.pos}</span></b>
-  <span class="small">${fmtPos(p.pos)} · ${p.age} سال · قدرت ${p.overall}</span>
-  <span class="small">قیمت: ${money(p.value)} · دستمزد: ${money(p.wage)}</span></div>
-  <button onclick="buyPlayer('${p.id}')">خرید</button>
- </div>`).join("")||"<div class='muted'>بازیکنی در بازار موجود نیست.</div>"}</div>
- </section>
- <section class="panel"><h2>فروش بازیکن</h2>
- <div class="list">${club().squad.map(p=>`<div class="item"><div class="info"><b>${p.name} · ${p.pos}</b><span class="small">قدرت ${p.overall} · ارزش ${money(p.value)}</span></div><button class="danger" onclick="sellPlayer('${p.id}')">فروش</button></div>`).join("")}</div>
- </section>`;
+function finish(winner,detail=''){
+ if(!ready)return;
+ ready=false;busy=false;
+ wins[winner]++;
+ let p=prize.value;
+ history.push({winner:names[winner],game:gameTitles[selected],prize:(prize.title+' - '+p),date:new Date().toLocaleString('fa-IR')});
+ $('prizeStatus').innerHTML='🏆 برنده: <b>'+names[winner]+'</b><br>🎁 جایزه: '+esc(prize.title)+' · '+esc(p)+(detail?'<br>'+detail:'');
+ active=1-active;save();render();sound(850,.25);
+ let result=document.createElement('div');result.className='result';
+ result.innerHTML='🎉 تبریک به '+names[winner]+'!<br>برنده این مسابقه شدی!<br><b>'+esc(prize.title)+' · '+esc(p)+'</b>';
+ $('gameArea').appendChild(result);
+ let b=document.createElement('button');b.className='btn gold';b.textContent='مسابقه بعدی';b.onclick=()=>{selected='';$('gamePanel').classList.add('hidden');$('gameName').textContent='هنوز انتخاب نشده';$('prizeStatus').textContent='نوبت '+names[active]+' است. بازی بعدی را انتخاب کنید و جایزه تازه‌ای تعیین کنید.';$('setup').scrollIntoView({behavior:'smooth'})};
+ $('gameArea').appendChild(b);
 }
-function buyPlayer(id){
- const i=state.market.findIndex(p=>p.id===id);
- if(i<0)return;
- const p=state.market[i];
- if(state.cash<p.value){alert("بودجه باشگاه برای این خرید کافی نیست.");return;}
- if(club().squad.length>=30){alert("فهرست تیم به حداکثر ۳۰ بازیکن رسیده است.");return;}
- state.cash-=p.value;
- p.team=state.club;p.stamina=100;p.morale=80;
- club().squad.push(p);state.market.splice(i,1);
- addHistory("خرید "+p.name+" با مبلغ "+money(p.value));
- save();render();
-}
-function sellPlayer(id){
- const i=club().squad.findIndex(p=>p.id===id);
- if(i<0)return;
- if(club().squad.length<=11){alert("حداقل ۱۱ بازیکن باید در تیم باقی بمانند.");return;}
- const p=club().squad[i];
- const fee=Math.round(p.value*.75);
- if(!confirm("فروش "+p.name+" به مبلغ "+money(fee)+"؟"))return;
- club().squad.splice(i,1);state.cash+=fee;
- addHistory("فروش "+p.name+" به مبلغ "+money(fee));
- save();render();
-}
-
-/* ---------- مدیریت مالی ---------- */
-function financeView(){
- const wage=club().squad.reduce((a,p)=>a+p.wage,0);
- return `<section class="panel"><h2>وضعیت مالی باشگاه</h2>
- <div class="grid2">
- <div class="tile"><span class="muted">بودجه فعلی</span><b>${money(state.cash)}</b></div>
- <div class="tile"><span class="muted">درآمد اسپانسر هر هفته</span><b>${money(state.sponsorIncome)}</b></div>
- <div class="tile"><span class="muted">حقوق هفتگی بازیکنان</span><b>${money(wage)}</b></div>
- <div class="tile"><span class="muted">ظرفیت ورزشگاه</span><b>${money(state.stadium)}</b></div>
- </div><hr/>
- <h3>گزارش اقتصادی</h3>
- <div class="item"><span>درآمد اسپانسر</span><b class="good">+${money(state.sponsorIncome)}</b></div>
- <div class="item"><span>حقوق بازیکنان</span><b class="bad">-${money(wage)}</b></div>
- <div class="item"><span>سود/زیان هفتگی قبل از مسابقه</span><b class="${state.sponsorIncome-wage>=0?"good":"bad"}">${money(state.sponsorIncome-wage)}</b></div>
- <p class="small">درآمد بلیت مسابقه‌های خانگی پس از پایان هر بازی محاسبه می‌شود.</p>
- </section>
- <section class="panel"><h2>امکانات باشگاه</h2>
- <div class="item"><div class="info"><b>ورزشگاه</b><span class="small">ارتقای ظرفیت در نسخه‌های بعدی</span></div><span class="pill">${money(state.stadium)} صندلی</span></div>
- <div class="item"><div class="info"><b>اعتبار باشگاه</b><span class="small">با نتایج خوب افزایش می‌یابد</span></div><b>${state.reputation}/100</b></div>
- </section>`;
-}
-
-/* ---------- تاریخچه ---------- */
-function historyView(){
- return `<section class="panel"><h2>تاریخچه باشگاه</h2>
- ${state.history.length?`<div class="list">${state.history.slice().reverse().map(x=>`<div class="item"><div class="info"><b>${x.title}</b><span class="small">${x.date}</span></div></div>`).join("")}</div>`:"<div class='muted'>هنوز رویدادی ثبت نشده است.</div>"}
- <hr/><button class="secondary" onclick="exportSave()">دریافت نسخه پشتیبان</button>
- <button class="secondary" onclick="$('importFile').click()">بازیابی نسخه پشتیبان</button>
- <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importSave(event)">
- <button class="danger" style="width:100%;margin-top:12px" onclick="resetGame()">شروع بازی از ابتدا</button>
- </section>`;
-}
-function addHistory(title){
- state.history.push({title,date:"فصل "+state.season+" · هفته "+state.week});
- if(state.history.length>150)state.history.shift();
-}
-
-/* ---------- موتور مسابقه ---------- */
-let matchTimer=null,matchLastTime=0;
-function startMatch(){
- if(state.played){alert("مسابقه این هفته قبلاً انجام شده است.");return;}
- const f=currentFixture();
- if(!f){alert("برای این هفته مسابقه‌ای پیدا نشد.");return;}
- const home=team(f.home),away=team(f.away);
- const mySquad=club().squad.filter(p=>!p.injury).slice().sort((a,b)=>b.overall-a.overall);
- if(mySquad.length<11){alert("برای شروع مسابقه حداقل ۱۱ بازیکن سالم نیاز داری.");return;}
- const lineup=mySquad.slice(0,11);
- const opponentSquad=(f.home===state.club?away:home).squad;
- const match={
-  home:f.home,away:f.away,minute:0,hg:0,ag:0,events:[],
-  running:false,finished:false,homePoss:50,
-  ball:{x:50,y:50,vx:0,vy:0},
-  players:[],lineup:lineup.map(p=>p.id),
-  chanceClock:0,elapsed:0,subUsed:0,
-  homeRating:overallTeam(home),awayRating:overallTeam(away)
+function nextPlayer(){active=1-active;save();render();$('prizeStatus').textContent='نوبت به '+names[active]+' رسید. برای مسابقه بعدی جایزه تازه تعیین کنید.'}
+function slotUI(a){
+ a.innerHTML+='<p class="muted">دکمه را بزن تا سه نماد شانس ظاهر شوند.</p><div class="slot"><div class="reel" id="r0">❔</div><div class="reel" id="r1">❔</div><div class="reel" id="r2">❔</div></div><button class="btn gold" id="spin">🎰 چرخاندن دستگاه</button><div class="result" id="slotResult">منتظر شانس باش!</div>';
+ $('spin').onclick=()=>{
+ if(busy||!ready)return;busy=true;$('spin').disabled=true;
+ let symbols=['🍒','🍋','💎','⭐','7️⃣','🍀'];
+ let count=0,t=setInterval(()=>{for(let i=0;i<3;i++)$('r'+i).textContent=symbols[Math.floor(Math.random()*symbols.length)];sound(300+count*30,.04);count++;if(count>13){clearInterval(t);let arr=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);arr.forEach((v,i)=>$('r'+i).textContent=v);$('slotResult').textContent=arr.join('  ');let win=Math.random()<.5?active:1-active;setTimeout(()=>finish(win,arr.every(x=>x===arr[0])?'سه نماد یکسان!':'نتیجه با شانس تعیین شد.'),600)}},110);
  };
- for(let i=0;i<22;i++){
-  const isHome=i<11;
-  const n=i%11;
-  const coords=[[8,50],[23,18],[23,39],[23,61],[23,82],[43,28],[43,50],[43,72],[67,23],[67,50],[67,77]];
-  const base=coords[n];
-  match.players.push({
-   id:isHome?lineup[n]?.id:opponentSquad.sort((a,b)=>b.overall-a.overall)[n]?.id,
-   x:isHome?base[0]:100-base[0],y:base[1],
-   tx:isHome?base[0]:100-base[0],ty:base[1],
-   home:isHome,number:n
-  });
- }
- state.match=match;state.selectedTab="match";save();render();
- addEvent("سوت آغاز مسابقه به صدا درآمد. بازی شروع شد.");
 }
-function addEvent(text,type=""){
- if(!state.match)return;
- state.match.events.push({minute:state.match.minute,text,type});
- if(state.match.events.length>80)state.match.events.shift();
-}
-function matchView(){
- const m=state.match;
- if(!m)return `<section class="panel"><h2>مسابقه</h2><div class="notice">هنوز وارد مسابقه نشده‌ای. از صفحه خانه مسابقه بعدی را شروع کن.</div><button style="width:100%;margin-top:10px" onclick="tab('home')">بازگشت به خانه</button></section>`;
- const homeIsUs=m.home===state.club;
- const homeColor=homeIsUs?"#d82736":"#3f8ddd";
- const awayColor=homeIsUs?"#3f8ddd":"#d82736";
- return `<section class="panel">
- <div class="row"><h2>مسابقه زنده · هفته ${state.week}</h2><span class="pill">${m.finished?"پایان مسابقه":m.running?"در حال بازی":"متوقف"}</span></div>
- <div class="matchscore">
- <div class="teamnames"><span>${m.home}</span><span>${m.away}</span></div>
- <div class="score">${m.hg} - ${m.ag}</div>
- <div class="small">دقیقه ${m.minute} · ${m.minute>=90?"وقت اضافه":""}</div>
- </div>
- <canvas id="pitch" class="pitch" width="800" height="470"></canvas>
- <div class="row" style="margin-top:8px"><span class="small">🔴 پرسپولیس</span><span class="small">🔵 حریف</span></div>
- <div class="matchcontrols">
- <button class="green" onclick="toggleMatch()" ${m.finished?"disabled":""}>${m.running?"توقف":"ادامه مسابقه"}</button>
- <button class="secondary" onclick="advanceMinute()" ${m.finished?"disabled":""}>+ یک دقیقه</button>
- <button class="secondary" onclick="changeTacticDuringMatch()">تغییر تاکتیک</button>
- </div>
- <hr/><div class="row"><h3>گزارش زنده مسابقه</h3><span class="small">${m.events.length} رویداد</span></div>
- <div class="events" id="eventLog">${m.events.slice().reverse().map(e=>`<div class="event ${e.type}"><b>${e.minute}'</b> ${e.text}</div>`).join("")||"در انتظار شروع مسابقه..."}</div>
- </section>
- <section class="panel">
- <h2>آمار مسابقه</h2>
- <div class="grid3">
- <div class="tile"><span class="small">مالکیت تقریبی</span><b>${Math.round(m.homePoss)}٪</b></div>
- <div class="tile"><span class="small">شوت‌ها</span><b>${m.homeShots||0} - ${m.awayShots||0}</b></div>
- <div class="tile"><span class="small">موقعیت خطرناک</span><b>${m.homeChances||0} - ${m.awayChances||0}</b></div>
- </div>
- </section>
- ${m.finished?`<section class="panel"><h2>نتیجه نهایی</h2><div class="notice">${m.home} ${m.hg} - ${m.ag} ${m.away}<br>مسابقه به پایان رسید. نتایج سایر دیدارهای هفته نیز ثبت شده‌اند.</div><button class="green" style="width:100%;margin-top:10px" onclick="finishWeek()">ثبت هفته و ادامه فصل</button></section>`:""}
- `;
-}
-function toggleMatch(){
- const m=state.match;if(!m||m.finished)return;
- m.running=!m.running;
- if(m.running){
-  matchLastTime=Date.now();
-  if(matchTimer)clearInterval(matchTimer);
-  matchTimer=setInterval(()=>{
-   if(!state.match||!state.match.running){clearInterval(matchTimer);return;}
-   const now=Date.now(),delta=now-matchLastTime;matchLastTime=now;
-   state.match.elapsed+=delta;
-   const steps=Math.floor(state.match.elapsed/650);
-   if(steps>0){
-    state.match.elapsed-=steps*650;
-    for(let i=0;i<steps;i++)simulateMinute();
-   }
-   drawPitch();updateMatchText();
-   if(state.match.minute>=90)endMatch();
-  },100);
- }else{
-  clearInterval(matchTimer);matchTimer=null;
- }
- render();
-}
-function advanceMinute(){
- const m=state.match;if(!m||m.finished)return;
- if(m.running)toggleMatch();
- simulateMinute();
- if(m.minute>=90)endMatch();
- render();drawPitch();
-}
-function simulateMinute(){
- const m=state.match;if(!m||m.finished)return;
- m.minute++;
- const home=team(m.home),away=team(m.away);
- const userHome=m.home===state.club;
- const homePower=overallTeam(home)+(state.tactic==="مالکیت توپ"&&userHome?2:0)+(state.tactic==="پرس شدید"&&userHome?1:0);
- const awayPower=overallTeam(away);
- const powerDiff=homePower-awayPower;
- m.homePoss=Math.max(28,Math.min(72,50+powerDiff*.65+rnd(-5,5)));
- if(m.minute%4===0){
-  const side=Math.random()<(0.5+powerDiff*.012)?"home":"away";
-  const isUser=(side==="home")===userHome;
-  const tactic=isUser?state.tactic:"متعادل";
-  let chance=0.16+(side==="home"?0.025:0)+(tactic==="ضدحمله"?0.025:0);
-  if(tactic==="دفاع فشرده")chance-=0.04;
-  if(Math.random()<chance){
-   const scorer=pick((side==="home"?home:away).squad.filter(p=>p.pos==="ST"||p.pos==="RW"||p.pos==="LW"||p.pos==="AM"));
-   const text=pick([
-    "با یک پاس عمقی به محوطه جریمه رسید.",
-    "از سمت راست حمله خطرناکی شکل گرفت.",
-    "شوت از پشت محوطه جریمه زده شد.",
-    "ارسال خطرناک از جناح چپ انجام شد.",
-    "دروازه‌بان توپ را دفع کرد."
-   ]);
-   if(side==="home")m.homeChances=(m.homeChances||0)+1;else m.awayChances=(m.awayChances||0)+1;
-   if(Math.random()<0.45){
-    if(side==="home")m.homeShots=(m.homeShots||0)+1;else m.awayShots=(m.awayShots||0)+1;
-    const goalChance=Math.max(.12,Math.min(.48,.22+powerDiff*.006+(isUser&&tactic==="پرس شدید"?.015:0)));
-    if(Math.random()<goalChance){
-     if(side==="home")m.hg++;else m.ag++;
-     if(scorer)scorer.goals++;
-     addEvent("⚽ گل! "+(scorer?scorer.name:"مهاجم")+" با ضربه‌ای دقیق توپ را وارد دروازه کرد.", "goal");
-    }else addEvent("شوت خطرناک بود، اما دروازه‌بان توپ را مهار کرد.");
-   }else addEvent(text);
-  }
- }
- if(m.minute===45)addEvent("پایان نیمه اول. بازیکنان برای استراحت به رختکن می‌روند.");
- if(m.minute===46)addEvent("نیمه دوم آغاز شد.");
- if(m.minute===60&&Math.random()<.5)addEvent("تیم‌ها در حال گرم کردن بازیکنان ذخیره هستند.");
- if(m.minute===75&&Math.random()<.4)addEvent("فشار مسابقه در دقایق پایانی افزایش پیدا کرده است.");
- // حرکت تدریجی بازیکنان در زمین
- m.players.forEach(p=>{
-  const direction=p.home?1:-1;
-  p.tx=Math.max(5,Math.min(95,p.x+rnd(-15,15)+direction*2));
-  p.ty=Math.max(7,Math.min(93,p.y+rnd(-17,17)));
- });
- m.ball.x=Math.max(8,Math.min(92,m.ball.x+rnd(-18,18)));
- m.ball.y=Math.max(8,Math.min(92,m.ball.y+rnd(-16,16)));
- if(m.minute%8===0){
-  club().squad.forEach(p=>{p.stamina=Math.max(45,p.stamina-rnd(1,3));});
- }
-}
-function endMatch(){
- const m=state.match;if(!m||m.finished)return;
- m.minute=90;m.finished=true;m.running=false;
- if(matchTimer)clearInterval(matchTimer);matchTimer=null;
- const f=currentFixture();
- if(f){f.played=true;f.result=m.hg+" - "+m.ag;}
- const h=team(m.home),a=team(m.away);
- updateTeamResult(h,a,m.hg,m.ag);
- const userWin=(m.home===state.club&&m.hg>m.ag)||(m.away===state.club&&m.ag>m.hg);
- const userDraw=m.hg===m.ag;
- if(userWin){state.reputation=Math.min(100,state.reputation+2);addEvent("پایان مسابقه: پیروزی ارزشمند پرسپولیس!","goal");}
- else if(userDraw){addEvent("پایان مسابقه: بازی با نتیجه مساوی به پایان رسید.");}
- else{state.reputation=Math.max(1,state.reputation-2);addEvent("پایان مسابقه: شکست پرسپولیس. باید برای بازی بعدی آماده شویم.","warn");}
- club().squad.forEach(p=>{p.apps++;p.stamina=Math.max(45,p.stamina-rnd(3,8));if(Math.random()<.018)p.injury=rnd(1,3);});
- state.cash+=Math.round(state.stadium*.6*150);
- state.cash+=state.sponsorIncome;
- const wage=club().squad.reduce((sum,p)=>sum+p.wage,0);
- state.cash-=wage;
- state.lastMatch={home:m.home,away:m.away,hg:m.hg,ag:m.ag,week:state.week};
- addHistory("نتیجه مسابقه: "+m.home+" "+m.hg+" - "+m.ag+" "+m.away);
- // بازی سایر تیم‌ها
- simulateOtherFixtures(f);
- save();render();
-}
-function updateTeamResult(h,a,hg,ag){
- h.pl++;a.pl++;h.gf+=hg;h.ga+=ag;a.gf+=ag;a.ga+=hg;
- if(hg>ag){h.w++;h.pts+=3;a.l++;}
- else if(hg<ag){a.w++;a.pts+=3;h.l++;}
- else{h.d++;a.d++;h.pts++;a.pts++;}
-}
-function simulateOtherFixtures(ourFixture){
- const round=state.fixtures[state.week-1]||[];
- round.forEach(f=>{
-  if(f===ourFixture||f.played)return;
-  const h=team(f.home),a=team(f.away);
-  const ratingH=overallTeam(h)+2,ratingA=overallTeam(a);
-  const hg=Math.max(0,Math.min(5,Math.round(rnd(0,2)+(ratingH-ratingA)/18)));
-  const ag=Math.max(0,Math.min(5,Math.round(rnd(0,2)+(ratingA-ratingH)/20)));
-  f.played=true;f.result=hg+" - "+ag;
-  updateTeamResult(h,a,hg,ag);
- });
-}
-function finishWeek(){
- if(!state.match?.finished)return;
- state.played=true;
- state.match=null;
- state.week++;
- if(state.week>34){
-  state.week=35;
-  alert("فصل به پایان رسید! قهرمان لیگ: "+sortedTable()[0].name);
- }
- // ریکاوری و مصدومیت
- state.teams.forEach(t=>t.squad.forEach(p=>{
-  p.stamina=Math.min(100,p.stamina+rnd(8,15));
-  if(p.injury>0)p.injury--;
-  p.morale=Math.max(40,Math.min(100,p.morale+rnd(-2,3)));
- }));
- state.played=false;
- save();state.selectedTab="home";render();
-}
-function changeTacticDuringMatch(){
- const opts=["متعادل","مالکیت توپ","ضدحمله","پرس شدید","دفاع فشرده","بازی از کناره‌ها"];
- const n=opts.indexOf(state.tactic);
- state.tactic=opts[(n+1)%opts.length];
- addEvent("تغییر تاکتیک پرسپولیس: "+state.tactic);
- save();render();
-}
-function drawPitch(){
- const c=$("pitch");if(!c||!state.match)return;
- const ctx=c.getContext("2d"),m=state.match;
- const w=c.width,h=c.height;
- ctx.clearRect(0,0,w,h);
- ctx.fillStyle="#17663f";ctx.fillRect(0,0,w,h);
- for(let i=0;i<8;i++){ctx.fillStyle=i%2?"rgba(255,255,255,.025)":"rgba(0,0,0,.025)";ctx.fillRect(i*w/8,0,w/8,h);}
- ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=3;
- ctx.strokeRect(18,18,w-36,h-36);
- ctx.beginPath();ctx.moveTo(w/2,18);ctx.lineTo(w/2,h-18);ctx.stroke();
- ctx.beginPath();ctx.arc(w/2,h/2,65,0,Math.PI*2);ctx.stroke();
- ctx.strokeRect(18,h*.25,115,h*.5);ctx.strokeRect(w-133,h*.25,115,h*.5);
- ctx.strokeRect(18,h*.37,45,h*.26);ctx.strokeRect(w-63,h*.37,45,h*.26);
- ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(w/2,h/2,4,0,Math.PI*2);ctx.fill();
- m.players.forEach((p,i)=>{
-  p.x+=(p.tx-p.x)*.12;p.y+=(p.ty-p.y)*.12;
-  const x=p.x/100*w,y=p.y/100*h;
-  ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);
-  ctx.fillStyle=p.home?"#e42d42":"#398fe0";ctx.fill();
-  ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();
-  ctx.fillStyle="#fff";ctx.font="bold 10px Tahoma";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText(String(i%11+1),x,y);
- });
- const bx=m.ball.x/100*w,by=m.ball.y/100*h;
- ctx.beginPath();ctx.arc(bx,by,7,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.strokeStyle="#222";ctx.stroke();
-}
-function updateMatchText(){
- const log=$("eventLog"),m=state.match;
- if(log&&m)log.innerHTML=m.events.slice().reverse().map(e=>`<div class="event ${e.type}"><b>${e.minute}'</b> ${e.text}</div>`).join("");
- const score=document.querySelector(".score");
- if(score&&m)score.textContent=m.hg+" - "+m.ag;
- const minute=document.querySelector(".matchscore .small");
- if(minute&&m)minute.textContent="دقیقه "+m.minute;
-}
-
-/* ---------- فصل جدید و پشتیبان ---------- */
-function newSeason(){
- if(!confirm("فصل جدید شروع شود؟ آمار لیگ از صفر آغاز می‌شود. بازیکنان و بودجه حفظ می‌شوند."))return;
- state.season++;state.week=1;
- state.teams.forEach(t=>{t.pts=0;t.pl=0;t.w=0;t.d=0;t.l=0;t.gf=0;t.ga=0;t.squad.forEach(p=>{p.stamina=100;p.injury=0;p.morale=Math.min(100,p.morale+5);});});
- state.fixtures=makeFixtures(state.teams.map(t=>t.name));
- state.played=false;state.lastMatch=null;state.match=null;
- state.market=makeMarket(state);
- addHistory("آغاز فصل "+state.season);
- save();render();
-}
-function exportSave(){
- const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="football-tycoon-save.json";a.click();URL.revokeObjectURL(a.href);
-}
-function importSave(e){
- const file=e.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   if(!data.teams||!data.fixtures)throw Error();
-   state=data;save();render();alert("بازی با موفقیت بازیابی شد.");
-  }catch(err){alert("فایل ذخیره معتبر نیست.");}
+function plinkoUI(a){
+ a.innerHTML+='<p class="muted">توپ را رها کن؛ مسیر برخوردها به‌صورت تصادفی ساخته می‌شود.</p><canvas id="plinko" width="390" height="350"></canvas><div class="bins">'+Array.from({length:7},(_,i)=>'<div class="bin">'+(i+1)+'</div>').join('')+'</div><button class="btn gold" id="drop">🔵 رها کردن توپ</button><div class="result" id="plinkoResult">آماده‌ای؟</div>';
+ let c=$('plinko'),ctx=c.getContext('2d'),path=[];
+ for(let r=0;r<9;r++)for(let j=0;j<=r;j++)path.push({x:195+(j-r/2)*34,y:35+r*32});
+ function draw(ball){ctx.clearRect(0,0,390,350);ctx.fillStyle='#8499ba';path.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill()});if(ball){ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(ball.x,ball.y,9,0,7);ctx.fill()}}
+ draw();
+ $('drop').onclick=()=>{
+ if(busy||!ready)return;busy=true;$('drop').disabled=true;
+ let x=195,y=12,step=0,dir=0;
+ let t=setInterval(()=>{y+=8;x+=(Math.random()>.5?1:-1)*17;x=Math.max(25,Math.min(365,x));draw({x,y});sound(400+step*20,.035);step++;if(step>=34){clearInterval(t);let bin=Math.max(0,Math.min(6,Math.round((x-30)/55)));$('plinkoResult').textContent='توپ در خانه شماره '+fa(bin+1)+' فرود آمد!';setTimeout(()=>finish(Math.random()<.5?active:1-active,'خانه شماره '+fa(bin+1)),500)}},75);
  };
- reader.readAsText(file);
 }
-function resetGame(){
- if(!confirm("تمام پیشرفت فعلی پاک شود و بازی از ابتدا شروع شود؟"))return;
- if(matchTimer)clearInterval(matchTimer);
- localStorage.removeItem(SAVE_KEY);
- state=createInitialState();save();render();
+function lotteryUI(a){
+ a.innerHTML+='<p class="muted">جایزه‌های لاتاری را خودت تعریف کن؛ عدد احتمال، وزن نسبی انتخاب است.</p><div id="prizeRows"></div><button class="btn dark" id="addPrize">＋ افزودن جایزه</button><button class="btn gold" id="drawLottery">🎟️ قرعه‌کشی</button><div class="result" id="lotteryResult">حداقل یک جایزه وارد کن.</div>';
+ let rows=$('prizeRows');
+ function addRow(name='',weight=1){let d=document.createElement('div');d.className='prizeentry';d.innerHTML='<input placeholder="نام جایزه" value="'+esc(name)+'"><input type="number" min="1" value="'+weight+'" title="وزن"><button type="button">×</button>';d.querySelector('button').onclick=()=>d.remove();rows.appendChild(d)}
+ addRow(prize.value,1);$('addPrize').onclick=()=>addRow();
+ $('drawLottery').onclick=()=>{
+ if(busy||!ready)return;
+ let items=[...rows.querySelectorAll('.prizeentry')].map(d=>({name:d.children[0].value.trim(),weight:Math.max(1,Number(d.children[1].value)||1)})).filter(x=>x.name);
+ if(!items.length){alert('حداقل یک جایزه وارد کن.');return}
+ busy=true;$('drawLottery').disabled=true;
+ let total=items.reduce((s,x)=>s+x.weight,0),n=Math.random()*total,chosen=items[0];
+ for(let x of items){n-=x.weight;if(n<=0){chosen=x;break}}
+ $('lotteryResult').textContent='🎊 جایزه انتخاب‌شده: '+chosen.name;
+ setTimeout(()=>finish(Math.random()<.5?active:1-active,'جایزه لاتاری: '+chosen.name),700);
+ };
 }
-
-/* ---------- آغاز ---------- */
+function marbleUI(a){
+ let count=5,colors=['#ff526f','#ffd166','#55d7ff','#9e83ff','#4ce0a1','#ff9d42','#ff7bd5','#d1e4ff'];
+ a.innerHTML+='<p class="muted">مسابقه تیله‌ها؛ مسیر هر تیله تصادفی است.</p><label>تعداد تیله‌ها</label><select id="marbleCount"><option>2</option><option selected>5</option><option>6</option><option>8</option></select><div class="marbletrack" id="track"></div><button class="btn gold" id="race">🏁 شروع مسابقه</button><div class="result" id="raceResult">منتظر شروع مسابقه...</div>';
+ function lanes(){count=Number($('marbleCount').value);$('track').innerHTML=Array.from({length:count},(_,i)=>'<div class="lane">تیله '+fa(i+1)+'<span class="marble" id="m'+i+'" style="background:'+colors[i]+'"></span></div>').join('')}
+ lanes();$('marbleCount').onchange=lanes;
+ $('race').onclick=()=>{
+ if(busy||!ready)return;busy=true;$('race').disabled=true;let pos=Array(count).fill(0),frame=0;
+ let timer=setInterval(()=>{frame++;pos=pos.map(v=>Math.min(100,v+Math.random()*9));pos.forEach((v,i)=>$('m'+i).style.right=v+'%');sound(250+Math.random()*250,.035);
+ if(frame>32){clearInterval(timer);let winner=Math.floor(Math.random()*count);$('raceResult').textContent='🏆 تیله شماره '+fa(winner+1)+' قهرمان شد!';setTimeout(()=>finish(Math.random()<.5?active:1-active,'برنده مسابقه: تیله شماره '+fa(winner+1)),650)}
+ },90);
+ };
+}
+function cardsUI(a){
+ let prizes=['جایزه ویژه','شانس دوباره','جایزه کوچک','پوچ','جایزه بزرگ','یک امتیاز افتخاری','پوچ','جایزه مخفی'];
+ let chosen=prizes.slice().sort(()=>Math.random()-.5);
+ a.innerHTML+='<p class="muted">یکی از کارت‌های مخفی را انتخاب کن. هر کارت نتیجه متفاوتی دارد.</p><div class="cards" id="cardGrid">'+chosen.map((x,i)=>'<button class="cardpick" data-i="'+i+'">?</button>').join('')+'</div><div class="result" id="cardResult">یک کارت را انتخاب کن.</div>';
+ [...$('cardGrid').children].forEach((b,i)=>b.onclick=()=>{
+ if(busy||!ready)return;busy=true;
+ b.classList.add('open');b.textContent=chosen[i];[...$('cardGrid').children].forEach(x=>x.disabled=true);
+ $('cardResult').textContent='کارت شماره '+fa(i+1)+': '+chosen[i];
+ setTimeout(()=>finish(Math.random()<.5?active:1-active,'محتوای کارت: '+chosen[i]),700);
+ });
+}
+function scratchUI(a){
+ a.innerHTML+='<p class="muted">با انگشت یا ماوس روی سطح کارت بکش تا جایزه نمایان شود.</p><div class="scratchwrap"><div id="scratchReveal">🎁 '+esc(prize.value)+'</div><canvas id="scratch" width="340" height="150"></canvas></div><div class="result" id="scratchResult">سطح کارت را بخراش!</div><button class="btn gold" id="revealAll">نمایش کامل کارت</button>';
+ let c=$('scratch'),ctx=c.getContext('2d'),drawing=false,cleared=false;
+ function cover(){ctx.globalCompositeOperation='source-over';let g=ctx.createLinearGradient(0,0,340,150);g.addColorStop(0,'#a8b2c7');g.addColorStop(.5,'#67738c');g.addColorStop(1,'#c1c9d8');ctx.fillStyle=g;ctx.fillRect(0,0,340,150);ctx.fillStyle='#303d59';ctx.font='bold 20px Tahoma';ctx.textAlign='center';ctx.fillText('برای دیدن جایزه بخراش',170,83)}
+ cover();
+ function scratch(e){if(!drawing||!ready)return;let r=c.getBoundingClientRect(),x=(e.clientX-r.left)*340/r.width,y=(e.clientY-r.top)*150/r.height;ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,19,0,Math.PI*2);ctx.fill();let data=ctx.getImageData(0,0,340,150).data,clear=0;for(let i=3;i<data.length;i+=4)if(data[i]===0)clear++;if(clear>data.length/4*.4&&!cleared){cleared=true;finish(Math.random()<.5?active:1-active,'کارت خراشیدنی باز شد.');$('scratchResult').textContent='🎉 کارت آشکار شد!'}}
+ c.addEventListener('pointerdown',e=>{drawing=true;c.setPointerCapture(e.pointerId);scratch(e)});
+ c.addEventListener('pointermove',scratch);c.addEventListener('pointerup',()=>drawing=false);c.addEventListener('pointercancel',()=>drawing=false);
+ $('revealAll').onclick=()=>{if(!ready)return;ctx.clearRect(0,0,340,150);cleared=true;finish(Math.random()<.5?active:1-active,'کارت به‌طور کامل آشکار شد.')};
+}
+function clearHistory(){if(!confirm('تمام تاریخچه و آمار بردها پاک شود؟'))return;history=[];wins=[0,0];save();render()}
+function exportHistory(){let blob=new Blob([JSON.stringify({history,wins},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='lucky-world-history.json';a.click();URL.revokeObjectURL(url)}
 render();
-if(state.match&&!state.match.finished){
- state.match.running=false;
- state.selectedTab="match";
- render();
- drawPitch();
-}
 </script>
 </body>
 </html>
