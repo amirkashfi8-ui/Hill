@@ -20,8 +20,8 @@ button{font-family:inherit;cursor:pointer}
 .topbar button{background:#15090b;border:1px solid #6f1823;color:#e22;padding:8px 11px;border-radius:5px;font-size:12px}
 .brand{font-size:15px;color:#ce2638;letter-spacing:2px;font-weight:bold}
 #scene{position:relative;flex:1;min-height:0;overflow:hidden;background:#111}
-#background{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.52) contrast(1.2) saturate(.65);transition:background-image .6s}
-#redfilter{position:absolute;inset:0;background:linear-gradient(110deg,#0009,#50000a35,#0009);pointer-events:none;mix-blend-mode:multiply}
+#background{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.72) contrast(1.12) saturate(.82);transition:background-image .6s}
+#redfilter{position:absolute;inset:0;background:linear-gradient(110deg,#0006,#50000a18,#0006);pointer-events:none;mix-blend-mode:multiply}
 #vignette{position:absolute;inset:0;box-shadow:inset 0 0 100px 35px #000;pointer-events:none}
 #grain{position:absolute;inset:0;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 #flicker{position:absolute;inset:0;background:#d10c20;opacity:0;pointer-events:none}
@@ -106,11 +106,11 @@ body.scare #shake{animation:shake .35s}
 
 <script>
 const photos={
- patient:"https://images.pexels.com/photos/5729298/pexels-photo-5729298.jpeg?auto=compress&dpr=1&h=750&w=1260",
- corridor:"https://images.pexels.com/photos/4863123/pexels-photo-4863123.jpeg?auto=compress&dpr=1&h=750&w=1260",
- beds:"https://images.pexels.com/photos/8410648/pexels-photo-8410648.jpeg?auto=compress&dpr=1&h=750&w=1260",
- basement:"https://images.pexels.com/photos/1411391/pexels-photo-1411391.jpeg?auto=compress&dpr=1&h=750&w=1260",
- surgery:"https://images.pexels.com/photos/14422413/pexels-photo-14422413.jpeg?auto=compress&dpr=1&h=750&w=1260"
+ patient:"https://images.unsplash.com/photo-1749087869560-1f00fe44b58e?auto=format&fit=crop&fm=jpg&q=85&w=2400",
+ corridor:"https://images.unsplash.com/photo-1741993348688-544565cfcfe3?auto=format&fit=crop&fm=jpg&q=85&w=2400",
+ beds:"https://images.unsplash.com/photo-1700049775359-6f53cd16114e?auto=format&fit=crop&fm=jpg&q=85&w=2400",
+ basement:"https://images.unsplash.com/photo-1773517458836-aeaeb22de617?auto=format&fit=crop&fm=jpg&q=85&w=2400",
+ surgery:"https://images.unsplash.com/photo-1784075063657-6e2ebfeb4f26?auto=format&fit=crop&fm=jpg&q=85&w=2400"
 };
 
 const rooms=[
@@ -358,7 +358,7 @@ function openModal(type){
   <p>صدای بازی</p>
   <button onclick="muted=!muted;initAudio();this.textContent=muted?'🔇 بی‌صدا':'🔊 صدا فعال'">${muted?"🔇 بی‌صدا":"🔊 صدا فعال"}</button>
   <p>شدت صدا</p><input type="range" min="0" max="100" value="${volume*100}" oninput="volume=this.value/100">
-  <p>نور محیط</p><button onclick="document.getElementById('background').style.filter='brightness(.35) contrast(1.3) saturate(.5)'">تاریک‌تر</button><button onclick="document.getElementById('background').style.filter='brightness(.65) contrast(1.15) saturate(.7)'">روشن‌تر</button>
+  <p>نور محیط</p><button onclick="document.getElementById('background').style.filter='brightness(.35) contrast(1.3) saturate(.5)'">تاریک‌تر</button><button onclick="document.getElementById('background').style.filter='brightness(.72) contrast(1.12) saturate(.82)'">روشن‌تر</button>
   <p>پیشرفت بازی ذخیره می‌شود.</p>`;
  }
  box.innerHTML=html+"<hr style='border-color:#411018'><button onclick='closeModal()'>بستن</button>";
